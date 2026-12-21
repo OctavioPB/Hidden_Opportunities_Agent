@@ -28,6 +28,7 @@ from datetime import datetime
 from typing import Any
 
 import config
+from src.contracts.consent import check_may_message
 from src.db.schema import get_connection
 from src.jsonl import append_jsonl, read_jsonl
 
@@ -88,6 +89,12 @@ def send_proposal_email(
             f"Proposal {proposal_id!r} has status '{p['status']}' — "
             f"only 'approved' or 'draft' (Tier C) proposals can be sent."
         )
+
+    try:
+        check_may_message(p["client_id"], unattended=send_mode != SEND_MODE_APPROVED)
+    except ValueError:
+        conn.close()
+        raise
 
     # ── Build payload ─────────────────────────────────────────────────────────
     recipient    = p["contact_email"] or f"client-{p['client_id']}@demo.local"
@@ -176,6 +183,8 @@ def send_reactivation_email(
 
     if client is None:
         raise ValueError(f"Client {client_id!r} not found.")
+
+    check_may_message(client_id, unattended=True)
 
     c         = dict(client)
     recipient = c.get("contact_email") or f"{client_id}@demo.local"

@@ -206,6 +206,29 @@ def init_db() -> None:
         )
     """)
 
+    # ── contracts (scanned PDF intake; values apply only once confirmed) ──────
+    cur.execute("""
+        CREATE TABLE IF NOT EXISTS contracts (
+            id              TEXT PRIMARY KEY,
+            client_id       TEXT NOT NULL REFERENCES clients(id),
+            filename        TEXT NOT NULL,
+            stored_name     TEXT NOT NULL,
+            uploaded_at     TEXT NOT NULL,
+            status          TEXT DEFAULT 'pending',  -- pending | confirmed | rejected
+            markdown        TEXT,
+            diagnostics     TEXT,            -- JSON from the converter
+            suggested       TEXT,            -- JSON: extracted values and evidence
+            consent         TEXT,            -- granted | denied | unknown
+            effective_date  TEXT,
+            renewal_date    TEXT,
+            term_months     INTEGER,
+            notice_days     INTEGER,
+            auto_renews     INTEGER,
+            confirmed_by    TEXT,
+            confirmed_at    TEXT
+        )
+    """)
+
     _create_indexes(cur)
 
     conn.commit()
@@ -227,6 +250,7 @@ _INDEXES: list[tuple[str, str, str]] = [
     ("idx_follow_up_queue_proposal",   "follow_up_queue",      "proposal_id"),
     ("idx_follow_up_queue_due",        "follow_up_queue",      "status, scheduled_at"),
     ("idx_churn_log_client",           "churn_escalation_log", "client_id, escalated_at"),
+    ("idx_contracts_client",           "contracts",            "client_id, status"),
 ]
 
 

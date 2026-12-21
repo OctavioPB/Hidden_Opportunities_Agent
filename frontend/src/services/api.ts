@@ -3,7 +3,10 @@ const BASE = '/api'
 async function request<T>(path: string, opts?: RequestInit): Promise<T> {
   const res = await fetch(`${BASE}${path}`, {
     ...opts,
-    headers: { 'Content-Type': 'application/json', ...opts?.headers },
+    // A FormData body must keep the multipart boundary the browser sets
+    headers: opts?.body instanceof FormData
+      ? opts.headers
+      : { 'Content-Type': 'application/json', ...opts?.headers },
   })
   if (!res.ok) {
     // FastAPI puts the reason in `detail`; show it instead of a bare status code
@@ -185,6 +188,50 @@ export interface ClientDetail {
   feedback: Record<string, unknown>[]
 }
 
+export type Consent = 'granted' | 'denied' | 'unknown'
+
+export interface ContractTerms {
+  consent: Consent | null
+  effective_date: string | null
+  renewal_date: string | null
+  term_months: number | null
+  notice_days: number | null
+  auto_renews: boolean | null
+}
+
+export interface Contract extends ContractTerms {
+  id: string
+  client_id: string
+  client_name: string
+  filename: string
+  uploaded_at: string
+  status: 'pending' | 'confirmed' | 'rejected'
+  confirmed_by: string | null
+  confirmed_at: string | null
+  warnings: string[]
+  ocr_used: boolean
+  suggested: Partial<ContractTerms> & { evidence?: Record<string, string> }
+  markdown?: string
+}
+
+export interface ContractStatus {
+  available: boolean
+  reason: string | null
+  require_consent: boolean
+  max_mb: number
+}
+
+export interface Renewal {
+  contract_id: string
+  client_id: string
+  client_name: string
+  renewal_date: string
+  notice_deadline: string | null
+  notice_passed: boolean
+  days_to_renewal: number
+  auto_renews: boolean | null
+}
+
 // ── API methods ─────────────────────────────────────────────────────────────
 
 export const api = {
@@ -354,6 +401,23 @@ export const api = {
       request<{ ok: boolean }>('/crm/sync', {
         method: 'POST', body: JSON.stringify({ proposal_id, client_id, revenue, opportunity_type }),
       }),
+  },
+
+  contracts: {
+    status:   () => request<ContractStatus>('/contracts/status'),
+    list:     () => request<Contract[]>('/contracts'),
+    get:      (id: string) => request<Contract>(`/contracts/${id}`),
+    fileUrl:  (id: string) => `${BASE}/contracts/${encodeURIComponent(id)}/file`,
+    renewals: (days = 90) => request<Renewal[]>(`/contracts/renewals?days=${days}`),
+    upload:   (client_id: string, file: File) => {
+      const form = new FormData()
+      form.append('client_id', client_id)
+      form.append('file', file)
+      return request<Contract>('/contracts', { method: 'POST', body: form })
+    },
+    confirm:  (id: string, values: ContractTerms & { confirmed_by: string }) =>
+      request<Contract>(`/contracts/${id}/confirm`, { method: 'PUT', body: JSON.stringify(values) }),
+    reject:   (id: string) => request<Contract>(`/contracts/${id}/reject`, { method: 'POST' }),
   },
 
   seasonal: {

@@ -19,6 +19,7 @@ const PAGES: [group: string, page: string, endpoint: string, tabs: string[]][] =
   ['Intelligence', 'ML Model', '/ml/status', ['Features', 'Predictions', 'Explain']],
   ['Deal Pipeline', 'Negotiation', '/negotiations/summary', ['Demo', 'Payment', 'History']],
   ['Deal Pipeline', 'Proposals', '/proposals', ['Log', 'Follow-Ups', 'CRM']],
+  ['Deal Pipeline', 'Contracts', '/contracts/status', []],
   ['Deal Pipeline', 'Pilot Demo', '/pilot/metrics', ['Pilot Report', 'Report', 'Sent', 'Feedback']],
   ['Analytics', 'ROI Dashboard', '/analytics/summary', []],
   ['Analytics', 'Alert Feed', '/alerts', []],

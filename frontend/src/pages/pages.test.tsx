@@ -3,6 +3,7 @@ import { fireEvent, render, screen, waitFor, within } from '@testing-library/rea
 import { describe, expect, it } from 'vitest'
 import { mockApi } from '../test/mockApi'
 import AlertFeedPage from './AlertFeedPage'
+import ContractsPage from './ContractsPage'
 import OpportunitiesPage from './OpportunitiesPage'
 import ProposalsPage from './ProposalsPage'
 import TextSignalsPage from './TextSignalsPage'
@@ -138,5 +139,74 @@ describe('TextSignalsPage churn tab', () => {
     expect(screen.getByText('2026-03-04')).toBeTruthy()
     // the raw log endpoint uses other field names, which left both blank
     expect(calls.some(c => c.path === '/churn/log')).toBe(false)
+  })
+})
+
+describe('ContractsPage', () => {
+  const contract = (over: Record<string, unknown> = {}) => ({
+    id: 'k1', client_id: 'c1', client_name: 'Alpha', filename: 'scan.pdf', uploaded_at: '2026-01-01',
+    status: 'pending', confirmed_by: null, confirmed_at: null, warnings: [], ocr_used: true,
+    consent: null, effective_date: null, renewal_date: null, term_months: null, notice_days: null,
+    auto_renews: null, markdown: 'text',
+    suggested: {
+      consent: 'denied', effective_date: '2026-03-01', term_months: 12, notice_days: 30, auto_renews: true,
+      evidence: { consent: 'The Client does not consent' },
+    },
+    ...over,
+  })
+
+  it('uploads a scan, shows the evidence and confirms what the reviewer approved', async () => {
+    const calls = mockApi({
+      '/clients': [{ id: 'c1', name: 'Alpha', industry: 'retail' }],
+      'POST /contracts': contract(),
+      'PUT /contracts/k1/confirm': contract({ status: 'confirmed', consent: 'denied', confirmed_by: 'Dana' }),
+    })
+    render(<ContractsPage />)
+    const file = new File(['%PDF-'], 'scan.pdf', { type: 'application/pdf' })
+    fireEvent.change(await screen.findByLabelText(/Scanned PDF/), { target: { files: [file] } })
+    await waitFor(() => expect((screen.getByRole('button', { name: 'Upload and read' }) as HTMLButtonElement).disabled).toBe(false))
+    fireEvent.click(screen.getByRole('button', { name: 'Upload and read' }))
+
+    expect(await screen.findByText(/The Client does not consent/)).toBeTruthy()
+    expect(screen.getByTitle('Scanned contract').getAttribute('src')).toBe('/api/contracts/k1/file')
+
+    const confirm = screen.getByRole('button', { name: 'Confirm values' }) as HTMLButtonElement
+    expect(confirm.disabled).toBe(true)          // a reviewer must sign
+    fireEvent.change(screen.getByLabelText('Your name'), { target: { value: 'Dana' } })
+    fireEvent.change(screen.getByLabelText('Notice period in days'), { target: { value: '45' } })
+    fireEvent.click(confirm)
+
+    await screen.findByText(/checked by Dana/)
+    expect(calls.find(c => c.method === 'PUT')?.body).toEqual({
+      consent: 'denied', effective_date: '2026-03-01', renewal_date: null, term_months: 12,
+      notice_days: 45, auto_renews: true, confirmed_by: 'Dana',
+    })
+  })
+
+  it('warns about a poor scan and can reject it', async () => {
+    const poor = contract({ warnings: ['Parts of the layout were read with low confidence.'] })
+    const calls = mockApi({
+      '/contracts': [poor], '/contracts/k1': poor,
+      'POST /contracts/k1/reject': contract({ status: 'rejected' }),
+    })
+    render(<ContractsPage />)
+    fireEvent.click(await screen.findByRole('button', { name: 'Review' }))
+    expect(await screen.findByText(/Check every value against the scan/)).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: 'Reject' }))
+    await waitFor(() => expect(calls.some(c => c.path === '/contracts/k1/reject')).toBe(true))
+  })
+
+  it('explains why upload is unavailable and lists renewals', async () => {
+    mockApi({
+      '/contracts/status': { available: false, reason: 'TOMD_PYTHON is not set.', require_consent: false, max_mb: 10 },
+      '/contracts/renewals': [{
+        contract_id: 'k1', client_id: 'c1', client_name: 'Alpha', renewal_date: '2027-03-15',
+        notice_deadline: '2027-01-14', notice_passed: true, days_to_renewal: 40, auto_renews: true,
+      }],
+    })
+    render(<ContractsPage />)
+    expect(await screen.findByText('TOMD_PYTHON is not set.')).toBeTruthy()
+    expect(await screen.findByText(/Notice deadline passed/)).toBeTruthy()
+    expect((screen.getByRole('button', { name: 'Upload and read' }) as HTMLButtonElement).disabled).toBe(true)
   })
 })

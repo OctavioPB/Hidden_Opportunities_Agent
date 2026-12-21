@@ -31,7 +31,10 @@ export function mockApi(overrides: Record<string, unknown> = {}): Call[] {
     const url = new URL(input, 'http://test')
     const path = url.pathname.replace(/^\/api/, '')
     const method = init?.method ?? 'GET'
-    calls.push({ method, path, query: url.search, body: init?.body ? JSON.parse(String(init.body)) : null })
+    const body = init?.body instanceof FormData
+      ? Object.fromEntries(init.body.entries())
+      : init?.body ? JSON.parse(String(init.body)) : null
+    calls.push({ method, path, query: url.search, body })
 
     const key = PATTERNS.find(([re]) => re.test(path))?.[1] ?? path
     let found = overrides[`${method} ${path}`] ?? overrides[`${method} ${key}`]

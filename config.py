@@ -74,6 +74,17 @@ EMAIL_FROM: str = os.getenv("EMAIL_FROM", "agent@demo.local")
 # ── CRM ───────────────────────────────────────────────────────────────────────
 HUBSPOT_API_KEY: str = _secret("HUBSPOT_API_KEY")
 
+# ── Contracts (scanned PDF intake) ────────────────────────────────────────────
+# Python of the separate Markdown Conversor (`tomd`) environment, e.g.
+# ../Markdown-Conversor/.venv/Scripts/python.exe — empty disables upload.
+TOMD_PYTHON: str = os.getenv("TOMD_PYTHON", "").strip()
+TOMD_TIMEOUT_SECONDS: int = int(os.getenv("TOMD_TIMEOUT_SECONDS", "300"))
+MAX_CONTRACT_MB: int = int(os.getenv("MAX_CONTRACT_MB", "10"))
+CONTRACTS_DIR = DATA_DIR / "contracts"
+# false: only a confirmed refusal blocks messages. true: unattended sends
+# (autonomous, follow-ups) also need a confirmed grant.
+REQUIRE_CONTRACT_CONSENT: bool = os.getenv("REQUIRE_CONTRACT_CONSENT", "false").lower() == "true"
+
 # ── Dashboard ─────────────────────────────────────────────────────────────────
 # Base URL of the React UI, used for "View Dashboard" links in outbound alerts.
 DASHBOARD_URL: str = os.getenv("DASHBOARD_URL", "http://localhost:5173")

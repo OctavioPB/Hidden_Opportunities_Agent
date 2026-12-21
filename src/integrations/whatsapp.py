@@ -14,6 +14,7 @@ import os
 from datetime import datetime
 
 import config
+from src.contracts.consent import blocked_reason
 from src.db.schema import get_connection
 from src.jsonl import append_jsonl, read_jsonl
 
@@ -45,6 +46,10 @@ def send_whatsapp_proposal(client_id: str, proposal_id: str) -> dict:
         return {"ok": False, "reason": "proposal or client not found"}
 
     client = dict(row)
+
+    reason = blocked_reason(client_id, unattended=False)
+    if reason:
+        return {"ok": False, "reason": reason}
 
     if not client.get("whatsapp_opted_in"):
         return {"ok": False, "reason": "client has not opted in to WhatsApp"}

@@ -1153,5 +1153,13 @@
    "client_name": "Miller, Allen and Arnold",
    "industry": "Real Estate"
   }
- ]
+ ],
+ "/contracts/status": {
+  "available": true,
+  "reason": null,
+  "require_consent": false,
+  "max_mb": 10
+ },
+ "/contracts": [],
+ "/contracts/renewals": []
 }
