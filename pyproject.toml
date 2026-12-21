@@ -24,6 +24,7 @@ testpaths = ["tests"]
 source = ["src", "backend", "scripts"]
 omit = [
     "src/ui/*",
+    "src/contracts/bridge.py",   # runs inside the separate tomd environment
 ]
 
 [tool.coverage.report]

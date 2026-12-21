@@ -18,6 +18,7 @@ const GROUPS: NavGroupDef[] = [
     pages: [
       { id: 'negotiation', label: 'Negotiation' },
       { id: 'proposals',   label: 'Proposals'   },
+      { id: 'contracts',   label: 'Contracts'   },
       { id: 'pilot',       label: 'Pilot Demo'  },
     ],
   },

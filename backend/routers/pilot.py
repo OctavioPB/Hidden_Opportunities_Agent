@@ -10,6 +10,7 @@ from src.agents.feedback_loop import (
 )
 from src.agents.auto_sender import get_send_queue_summary, process_auto_send_queue, get_autonomy_tier
 from src.db.schema import get_connection
+from src.contracts.consent import check_may_message
 
 router = APIRouter(tags=["pilot"])
 
@@ -109,6 +110,11 @@ def generate(req: GenerateRequest) -> dict:
 @router.post("/pilot/send")
 def send(req: SendRequest) -> dict:
     tier = get_autonomy_tier(req.opp_score, req.opp_price, req.opp_type)
+    conn = get_connection()
+    row = conn.execute("SELECT client_id FROM proposals WHERE id=?", (req.proposal_id,)).fetchone()
+    conn.close()
+    if row:
+        check_may_message(row["client_id"], unattended=tier == "C")
     approve_proposal(req.proposal_id, approved_by="autonomous" if tier == "C" else "demo_user")
     try:
         send_proposal_email(

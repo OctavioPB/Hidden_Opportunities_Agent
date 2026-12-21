@@ -16,6 +16,7 @@ import uuid
 from datetime import datetime, timedelta
 
 import config
+from src.contracts.consent import blocked_reason
 from src.db.schema import get_connection
 from src.jsonl import append_jsonl, read_jsonl
 
@@ -88,6 +89,11 @@ def schedule_follow_up(proposal_id: str) -> list[dict]:
         return []
 
     p = dict(row)
+    reason = blocked_reason(p["client_id"], unattended=True)
+    if reason:
+        conn.close()
+        print(f"[follow_up] Not scheduled for {p['client_name'][:20]}: {reason}")
+        return []
     now = datetime.now()
     entries = []
 
@@ -155,7 +161,8 @@ def process_due_follow_ups() -> list[dict]:
     PRODUCTION → emails the follow-up content via SendGrid.
 
     Follow-ups whose proposal has since been resolved (accepted, rejected,
-    paid, escalated) are cancelled instead of sent. An entry is marked 'sent'
+    paid, escalated), or whose client may no longer be messaged under their
+    contract, are cancelled instead of sent. An entry is marked 'sent'
     only when the send succeeded; failures stay pending for the next run.
     """
     conn = get_connection()
@@ -179,7 +186,8 @@ def process_due_follow_ups() -> list[dict]:
     sent = []
     for row in due:
         entry = dict(row)
-        if entry["proposal_status"] not in _OPEN_PROPOSAL_STATUSES:
+        if (entry["proposal_status"] not in _OPEN_PROPOSAL_STATUSES
+                or blocked_reason(entry["client_id"], unattended=True)):
             cancel_follow_ups(entry["proposal_id"])
             continue
         if _send_follow_up(entry):

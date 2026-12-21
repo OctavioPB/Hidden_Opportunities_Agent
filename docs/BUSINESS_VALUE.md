@@ -32,6 +32,9 @@ time, follow-up is irregular, and nobody records why it was accepted or refused.
 | **Proposals**, evidence beside the email ![](img/proposals.png) | **Negotiation**, with a kill switch ![](img/negotiation.png) |
 | **Follow-ups**, scheduled and cancellable ![](img/follow-ups.png) | **ROI dashboard** ![](img/roi-dashboard.png) |
 
+Scanned contracts can be read too: the consent clause and renewal terms are suggested from the scan, a
+person confirms them, and renewals show up with the last day to give notice.
+
 ## 4. Value drivers
 
 1. **Coverage.** The same checks run on every client, not only the ones someone remembers.
@@ -65,6 +68,7 @@ Before quoting any dashboard figure from real use, note that:
 | Autonomous sending limited to high-score, low-price cases | In place |
 | Kill switch on any negotiation | In place |
 | Follow-ups stop when the client declines or complains | In place |
+| A contract that refuses automated messages blocks sending | In place, once a person confirms the contract |
 | Client opt-out / unsubscribe | **Not implemented** |
 | Limit on how often a client is contacted | **Not implemented** |
 | Maximum autonomous discount of 15% | **Not respected**: the third turn offers 20% |

@@ -54,6 +54,8 @@ cd frontend && npm install && npm run dev          # http://localhost:5173
 | `DB_PATH` | `data/db/opportunities.db` | Database file |
 | `LLM_PROVIDER` / `LLM_MODEL` | `openai` / `gpt-3.5-turbo` | LLM selection |
 | `ANTHROPIC_API_KEY`, `OPENAI_API_KEY` | empty | Enable the LLM |
+| `TOMD_PYTHON` | empty | Python of the Markdown Conversor environment; enables contract OCR |
+| `REQUIRE_CONTRACT_CONSENT` | `false` | Unattended sends need a confirmed grant |
 | `DASHBOARD_URL` | `http://localhost:5173` | Link in outbound alerts |
 | `SYNTHETIC_CLIENT_COUNT`, `SYNTHETIC_SEED` | `75`, `42` | Demo data size and reproducibility |
 
@@ -72,11 +74,12 @@ cd frontend && npm run coverage && npm run build
 |---|---|---|
 | `test_sprint0` – `test_sprint7` | 313 | Features as first built |
 | `test_audit_fixes` | 37 | One regression test or more per audited defect |
-| `test_api` | 23 | All 14 routers over HTTP |
+| `test_api` | 23 | The original 14 routers over HTTP |
 | `test_integrations` | 27 | Production-mode paths with fake providers; CLI scripts |
-| Frontend (Vitest) | 25 | API client, navigation to every page, interactive behaviour |
+| `test_contracts` | 44 | Extraction, converter process, review, renewals, consent gate. One test runs real OCR and is skipped without `TOMD_PYTHON` |
+| Frontend (Vitest) | 29 | API client, navigation to every page, interactive behaviour |
 
-Measured when this was written: backend 93–94% of lines; frontend 91% of lines, 72% of branches and
+Measured when this was written: backend 94% of lines; frontend 92% of lines, 72% of branches and
 functions. The backend gate is in `pyproject.toml`, the frontend gates in `vite.config.ts`.
 
 ## 5. Continuous integration
@@ -130,3 +133,11 @@ not create a duplicate.
 
 ### ED-08: Pages are loaded on first visit
 Only the landing page ships in the main bundle.
+
+### ED-09: OCR runs in the converter's own process
+`tomd` needs Python 3.12 and a Pillow version this app cannot install. A subprocess keeps both
+environments unchanged and carries over improvements to the converter. Cost: one more thing to configure.
+
+### ED-10: Extracted terms are suggestions
+Rules, not an LLM, so contract text stays local. Nothing applies until a person confirms it, and a
+low-quality read never suggests consent.

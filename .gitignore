@@ -67,4 +67,8 @@ htmlcov/
 node_modules/
 frontend/dist/
 coverage.xml
+
+# Uploaded and generated contracts
+data/contracts/
+data/synthetic/contracts/
 frontend/coverage/

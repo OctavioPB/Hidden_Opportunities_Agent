@@ -15,12 +15,13 @@ const NegotiationPage        = lazy(() => import('./pages/NegotiationPage'))
 const InfoPage               = lazy(() => import('./pages/InfoPage'))
 const AnalyticsDashboardPage = lazy(() => import('./pages/AnalyticsDashboardPage'))
 const ClientDetailPage       = lazy(() => import('./pages/ClientDetailPage'))
+const ContractsPage          = lazy(() => import('./pages/ContractsPage'))
 
 export type Page =
   | 'opportunities' | 'text-signals' | 'ml-model'
   | 'negotiation'   | 'proposals'    | 'pilot'
   | 'alert-feed'    | 'accuracy'     | 'info'
-  | 'analytics-dashboard' | 'client-detail'
+  | 'analytics-dashboard' | 'client-detail' | 'contracts'
 
 export default function App() {
   const [page,     setPage]     = useState<Page>('opportunities')
@@ -46,6 +47,7 @@ export default function App() {
       case 'ml-model':            return <MLModelPage />
       case 'negotiation':         return <NegotiationPage />
       case 'proposals':           return <ProposalsPage />
+      case 'contracts':           return <ContractsPage />
       case 'pilot':               return <PilotPage />
       case 'alert-feed':          return <AlertFeedPage />
       case 'accuracy':            return <AccuracyPage />

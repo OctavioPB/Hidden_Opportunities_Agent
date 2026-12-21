@@ -27,8 +27,8 @@ database**; their production endpoints are documented in each module but not imp
 
 | Path | Responsibility |
 |---|---|
-| `frontend/` | React 18 + TypeScript. 11 pages, one HTTP client (`services/api.ts`), no state library |
-| `backend/main.py`, `backend/routers/` | FastAPI app: 14 routers, 69 operations, error mapping |
+| `frontend/` | React 18 + TypeScript. 12 pages, one HTTP client (`services/api.ts`), no state library |
+| `backend/main.py`, `backend/routers/` | FastAPI app: 15 routers, error mapping |
 | `src/agents/rules.py` | The seven detection rules and suggested prices |
 | `src/agents/scorer.py` | Portfolio scoring, blending, caching, persistence |
 | `src/agents/proposal_generator.py` | Templates, optional LLM paragraph, Markdown export |
@@ -37,6 +37,7 @@ database**; their production endpoints are documented in each module but not imp
 | `src/agents/negotiator.py`, `payment_link.py` | Price negotiation and checkout link |
 | `src/agents/follow_up_engine.py`, `churn_escalation.py` | Re-engagement and retention |
 | `src/agents/propensity_ranker.py`, `seasonal_engine.py`, `analytics_engine.py` | Prioritisation and reporting |
+| `src/contracts/` | Scanned-contract intake, extraction rules, consent gate |
 | `src/ml/`, `src/nlp/` | Acceptance model, SHAP explanations, text-signal extraction |
 | `src/data_sources/`, `src/integrations/` | Inbound adapters; HubSpot and WhatsApp |
 | `src/db/schema.py`, `src/jsonl.py` | Schema, migrations, indexes; append-only logs |
@@ -93,7 +94,7 @@ erDiagram
     proposals ||--o{ follow_up_queue : schedules
 ```
 
-Also `analytics_snapshots` and `crm_sync_log`. `init_db()` creates every table and index;
+Also `contracts` (per client), `analytics_snapshots` and `crm_sync_log`. `init_db()` creates every table and index;
 `migrate_db()` only adds columns missing from older databases. Foreign keys are enforced and the
 database runs in WAL mode.
 
@@ -139,7 +140,30 @@ call a provider whenever its key is configured. Placeholder values ending in `..
 The application is safe to run **locally with synthetic data**. It must not be exposed to a network or
 given real client data before authentication exists.
 
-## 8. Deployment
+## 8. Contract intake
+
+```mermaid
+flowchart LR
+    PDF[Scanned PDF] --> API[FastAPI]
+    API -->|subprocess| TOMD[tomd + Tesseract<br/>own Python 3.12 environment]
+    TOMD -->|Markdown + diagnostics| X[Extraction rules]
+    X --> P[(contracts: pending)]
+    P -->|a person checks the scan| C[(confirmed)]
+    C --> G{Consent gate}
+    C --> R[Renewal and notice calendar]
+    G --> S[Email · follow-ups · WhatsApp]
+```
+
+- The two projects keep separate environments; `src/contracts/bridge.py` runs inside tomd's. The child
+  process receives no API keys, and nothing leaves the machine.
+- Consent comes from the latest confirmed contract that states a position. **Refused** blocks every
+  send. With `REQUIRE_CONTRACT_CONSENT=true`, unattended sends also need a grant. No contract means no
+  change in behaviour.
+- A database error in the gate blocks the send; only a database without the table counts as "unknown".
+- Negotiation replies are written to the thread but not sent anywhere, so they are not gated. A future
+  delivery path must call `check_may_message()`.
+
+## 9. Deployment
 
 | Mode | How |
 |---|---|

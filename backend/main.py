@@ -18,7 +18,7 @@ from backend.routers import (
     opportunities, alerts, accuracy,
     proposals, pilot, ml_model,
     text_signals, negotiations, clients,
-    follow_ups, analytics, churn, crm, seasonal,
+    follow_ups, analytics, churn, crm, seasonal, contracts,
 )
 
 
@@ -68,6 +68,7 @@ app.include_router(analytics.router,     prefix="/api")
 app.include_router(churn.router,         prefix="/api")
 app.include_router(crm.router,           prefix="/api")
 app.include_router(seasonal.router,      prefix="/api")
+app.include_router(contracts.router,     prefix="/api")
 
 
 @app.get("/api/health")
