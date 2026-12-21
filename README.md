@@ -21,19 +21,47 @@ Built across 7 sprints + 7 ROADMAP platform features. All client data is **synth
 
 ---
 
+## Screenshots
+
+Taken from a demo database with **synthetic clients and simulated replies**; every figure shown is illustrative.
+
+| | |
+|---|---|
+| **Opportunities**: ranked by confidence, with the reason for each<br>![Opportunities](docs/img/opportunities.png) | **Client detail**: the metrics behind a recommendation<br>![Client detail](docs/img/client-detail.png) |
+| **Proposals**: approve, edit or reject before anything is sent<br>![Proposals](docs/img/proposals.png) | **Negotiation**: multi-turn thread with a kill switch<br>![Negotiation](docs/img/negotiation.png) |
+| **ROI dashboard**: pipeline, revenue and acceptance rate<br>![ROI dashboard](docs/img/roi-dashboard.png) | **Text signals**: churn, price and interest signals from messages<br>![Text signals](docs/img/text-signals.png) |
+| **Contracts**: scanned PDF beside the terms read from it<br>![Contracts](docs/img/contracts.png) |  |
+
+<details>
+<summary><b>More screens</b></summary>
+
+| | |
+|---|---|
+| **Seasonal calendar**: upcoming boosts<br>![Seasonal calendar](docs/img/seasonal-calendar.png) | **Follow-ups**: scheduled queue, cancellable<br>![Follow-ups](docs/img/follow-ups.png) |
+| **Churn escalations**: signal, date and account manager<br>![Churn escalations](docs/img/churn.png) | **Alert feed**: Slack-style alerts<br>![Alert feed](docs/img/alert-feed.png) |
+| **ML model card**: measured quality<br>![ML model card](docs/img/ml-model.png) | **Explanation**: SHAP feature contributions<br>![Explanation](docs/img/ml-explain.png) |
+| **Pilot simulation**: the full cycle, step by step<br>![Pilot simulation](docs/img/pilot.png) | **Pilot report**: aggregated metrics<br>![Pilot report](docs/img/pilot-report.png) |
+| **Detection accuracy**: rule regression check on 10 labelled cases<br>![Detection accuracy](docs/img/accuracy.png) | **System overview**: in-app explanation<br>![System overview](docs/img/overview.png) |
+| **Dark mode**: the opportunities list<br>![Dark mode](docs/img/opportunities-dark.png) |  |
+
+</details>
+
+---
+
 ## Table of Contents
 
-1. [What It Does](#what-it-does)
-2. [Architecture](#architecture)
-3. [Quick Start](#quick-start)
-4. [Configuration](#configuration)
-5. [Platform Features](#platform-features)
-6. [Module Reference](#module-reference)
-7. [Sprint History](#sprint-history)
-8. [Demo Mode vs Production](#demo-mode-vs-production)
-9. [Autonomy Tiers & Governance](#autonomy-tiers--governance)
-10. [Running Tests](#running-tests)
-11. [Docker](#docker)
+1. [Screenshots](#screenshots)
+2. [What It Does](#what-it-does)
+3. [Architecture](#architecture)
+4. [Quick Start](#quick-start)
+5. [Configuration](#configuration)
+6. [Platform Features](#platform-features)
+7. [Module Reference](#module-reference)
+8. [Sprint History](#sprint-history)
+9. [Demo Mode vs Production](#demo-mode-vs-production)
+10. [Autonomy Tiers & Governance](#autonomy-tiers--governance)
+11. [Running Tests](#running-tests)
+12. [Docker](#docker)
 
 ---
 
@@ -772,6 +800,27 @@ See [`GOVERNANCE.md`](planning/GOVERNANCE.md) for the full policy.
 
 ---
 
+## Scanned Contracts (OCR)
+
+Upload a scanned contract, check the suggested consent and renewal terms against the scan, and confirm
+them. Only confirmed values take effect: a refusal of automated messages blocks every send to that
+client, and renewals appear with their notice deadline.
+
+OCR runs locally through the separate **Markdown Conversor** project (`tomd`, Python 3.12, Tesseract), as
+its own process:
+
+```bash
+# .env
+TOMD_PYTHON=../Markdown-Conversor/.venv/Scripts/python.exe    # .venv/bin/python on Linux/macOS
+
+python scripts/make_synthetic_contracts.py    # sample scans in data/synthetic/contracts/
+```
+
+Then open **Deal Pipeline → Contracts**. Use synthetic contracts only: the API has no authentication,
+and upload is refused when `DEMO_MODE=false`.
+
+---
+
 ## Running Tests
 
 ```bash
@@ -803,9 +852,10 @@ npm run build                             # type-check + build
 | `test_audit_fixes.py` | 37 | Regression tests for audited defects |
 | `test_api.py` | 23 | Every FastAPI router over HTTP |
 | `test_integrations.py` | 27 | Production-mode integrations (faked), CLI scripts |
-| **Total** | **400** | 94% line coverage |
+| `test_contracts.py` | 44 | Contract extraction, review, renewals, consent gate |
+| **Total** | **444** | 94% line coverage |
 
-Frontend: 25 tests (API client, navigation across all pages, interactive behaviour).
+Frontend: 29 tests (API client, navigation across all pages, interactive behaviour).
 
 ### GitHub Actions
 

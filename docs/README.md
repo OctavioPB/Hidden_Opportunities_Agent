@@ -3,7 +3,7 @@
 | Document | For | What it covers |
 |---|---|---|
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Engineers, architects | Components, the loop, scoring order, data model, autonomy tiers, security, deployment |
-| [ENGINEERING.md](ENGINEERING.md) | Contributors | Stack, layout, running, testing, CI, conventions, decision log (ED-01 – ED-08) |
+| [ENGINEERING.md](ENGINEERING.md) | Contributors | Stack, layout, running, testing, CI, conventions, decision log (ED-01 – ED-10) |
 | [APPLIED_AI.md](APPLIED_AI.md) | AI/ML engineers, reviewers | Rules, acceptance model and its measured quality, text signals, LLM safeguards |
 | [BUSINESS_VALUE.md](BUSINESS_VALUE.md) | Agency leadership, sponsors | Problem, before/after, value drivers, how to read the figures, readiness |
 | [KNOWLEDGE_LEARNED.md](KNOWLEDGE_LEARNED.md) | Everyone maintaining the system | Lessons and **open findings** |
@@ -30,3 +30,4 @@ illustrative.
 | **Pilot report** — aggregated metrics ![](img/pilot-report.png) | **ROI dashboard** ![](img/roi-dashboard.png) |
 | **Alert feed** — Slack-style alerts ![](img/alert-feed.png) | **Detection accuracy** — rule regression check ![](img/accuracy.png) |
 | **System overview** — in-app explanation ![](img/overview.png) | **Churn escalations** — signal, date and owner ![](img/churn.png) |
+| **Contracts** — scan beside the suggested terms (added later, with OCR enabled) ![](img/contracts.png) | |

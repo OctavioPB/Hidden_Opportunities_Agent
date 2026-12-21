@@ -91,6 +91,11 @@ production notes in the code describe features (nightly retraining, cancellation
 exist.
 *Rule:* document what runs; label intentions as intentions.
 
+**6.2 A bad read can reverse a clause.** On a poor scan, OCR garbled a consent sentence and the rules
+still read it as a grant. Dropping the words "does not" would have turned a refusal into permission.
+*Rule:* when OCR quality is doubtful, never suggest the permissive value; show the sentence and let a
+person decide.
+
 ## 7. Open findings
 
 Found while documenting. **None of these has been fixed.**
@@ -102,6 +107,7 @@ Found while documenting. **None of these has been fixed.**
 | Discount without approval ≤ 15% | Third negotiation turn offers 20% |
 | One contact per opportunity in 30 days | No limit enforced |
 | Opt-out in every message, processed within 24 h | None (WhatsApp text says "reply STOP" but nothing handles it) |
+| Client consent before autonomous contact | **Partly met:** a confirmed refusal blocks sends; requiring a grant is opt-in (`REQUIRE_CONTRACT_CONSENT`) |
 | Pause after 3 rejections | Not implemented |
 | Cancellation window before autonomous send | Not implemented |
 | All sends need approval except tier C | Scheduled follow-ups send without approval |
