@@ -221,7 +221,7 @@ img.shot { width: 100%; border: 1px solid var(--primary-10); border-radius: 5px;
     <li>A decision register of fifteen decisions with their evidence (§15).</li>
   </ul>
   <h2>1.5 Scope and conventions</h2>
-  <p>The review covers the repository on 22 December 2026: 37 commits on the main branch, five merged pull requests (#1, #2, #3, #14, #15) and one open (#17, which removes a legacy
+  <p>The review covers the repository on 22 December 2026: 37 commits on the main branch and six merged pull requests (#1, #2, #3, #14, #15 and, on the same day, #17, which removes a legacy
     interface). The application is 10,665 lines of Python and 5,539 of TypeScript, with 5,073 lines of Python tests and 399 of frontend tests. It does not evaluate commercial
     fit and gives no legal advice. An <b>opportunity</b> is a client paired with a service type; a <b>tier</b> is one of three autonomy levels; the <b>consent gate</b> is the check
     every outbound message passes.</p>
@@ -391,13 +391,13 @@ img.shot { width: 100%; border: 1px solid var(--primary-10); border-radius: 5px;
       <li><b>Jul</b> Coverage testing.</li>
       <li><b>16 Nov</b> First audit merged (PR #1).</li>
       <li><b>Nov</b> CI, API tests, documentation and screenshots (PR #2, #3).</li>
-      <li><b>21–22 Dec</b> Contract OCR (#14); second audit (#15); legacy UI removal (#17, open).</li>
+      <li><b>21–22 Dec</b> Contract OCR (#14); second audit (#15); legacy UI removal (#17, merged 22 Dec).</li>
     </ul>
     <ul class="small">
       <li>10,665 lines of Python application</li>
       <li>5,073 lines of Python tests · 536 test cases</li>
       <li>5,539 lines of TypeScript · 399 of frontend tests · 29 cases</li>
-      <li>15 routers · 12 pages · 12 tables · 37 commits</li>
+      <li>15 routers · 12 pages · 12 tables · 37 commits before #17</li>
     </ul>
   </div>
   <h2>5.6 Who did the work</h2>
@@ -736,9 +736,9 @@ img.shot { width: 100%; border: 1px solid var(--primary-10); border-radius: 5px;
     <tr><td>Documentation</td><td>Documents inherited from an old README described the wrong system (§12)</td><td>Rewritten; tested</td></tr>
   </table>
   <p class="cap">Table 13. Second-audit findings. The first four rows are about failure that looked like success.</p>
-  <h2>14.2 Removing the legacy interface (PR #17, open)</h2>
+  <h2>14.2 Removing the legacy interface (PR #17, merged)</h2>
   <p>The Streamlit interface had been replaced by React months before, but it remained in the repository, held the Pillow version below 11 (the source of most of the 54 Pillow advisories) and made Docker run the wrong application.
-    The branch deletes it, makes the API serve the built frontend, builds a two-stage image and runs the image in CI. Nine checks passed on it; it is not merged.</p>
+    The branch deletes it, makes the API serve the built frontend, builds a two-stage image and runs the image in CI. Nine checks passed on it, and it was merged on 22 December 2026, after the audit.</p>
   <h2>14.3 Left open, on purpose</h2>
   <table>
     <tr><th>Item</th><th>Why open</th></tr>
@@ -772,7 +772,7 @@ img.shot { width: 100%; border: 1px solid var(--primary-10); border-radius: 5px;
     <tr><td>D-11</td><td>Low-quality reads never suggest "granted"</td><td>The costly error is contacting a refuser</td><td>Some true grants need a click</td></tr>
     <tr><td>D-12</td><td>Contract upload refused outside demo mode</td><td>No authentication to protect personal data</td><td>Feature unavailable in production</td></tr>
     <tr><td>D-13</td><td>Tests compare documentation with code</td><td>Drift had reached 11 documents</td><td>Checks cover claims, not meaning</td></tr>
-    <tr><td>D-14</td><td>Remove the Streamlit interface; serve React from the API</td><td>One interface; unblocks Pillow; Docker correct</td><td>PR open; irreversible once merged</td></tr>
+    <tr><td>D-14</td><td>Remove the Streamlit interface; serve React from the API</td><td>One interface; unblocks Pillow; Docker correct</td><td>Merged (#17); irreversible</td></tr>
     <tr><td>D-15</td><td>Drop six unused dependencies; pin the unlisted one</td><td>Smaller attack surface; reproducible install</td><td>None found</td></tr>
   </table>
   <p class="cap">Table 14. The decisions that shaped the system or this review. D-01 to D-07 are from the original build; D-08 onward from the audits.</p>
@@ -883,7 +883,7 @@ img.shot { width: 100%; border: 1px solid var(--primary-10); border-radius: 5px;
     <li><b>Grouped cross-validation</b> in the training code and in the figure shown.</li>
     <li><b>One definition of acceptance</b> across screens.</li>
     <li><b>Shadow pilot</b> on one agency's data; measure relevance, editing time and, later, acceptance with intervals.</li>
-    <li><b>Merge or close PR #17</b>, and review the ten Dependabot pull requests.</li>
+    <li><b>Review the ten open Dependabot pull requests.</b></li>
   </ol>
   <div class="box gold">
     <h4>The lesson that generalises</h4>
@@ -913,7 +913,7 @@ img.shot { width: 100%; border: 1px solid var(--primary-10); border-radius: 5px;
   </ol>
   <h2>Project records</h2>
   <p class="small">Documentation: <span class="mono">docs/</span> (APPLIED_AI, ARCHITECTURE, BUSINESS_VALUE, ENGINEERING, FEATURES, KNOWLEDGE_LEARNED, MODULE_REFERENCE, SETUP, TESTING). Planning and governance: <span class="mono">planning/</span>.
-    Tests: <span class="mono">tests/</span> and <span class="mono">frontend/src/**/*.test.*</span>. Pull requests in the repository <span class="mono">OctavioPB/Hidden_Opportunities_Agent</span>: #1, #2, #3, #14, #15 (merged); #17 (open); #4–#13 (Dependabot, open).
+    Tests: <span class="mono">tests/</span> and <span class="mono">frontend/src/**/*.test.*</span>. Pull requests in the repository <span class="mono">OctavioPB/Hidden_Opportunities_Agent</span>: #1, #2, #3, #14, #15, #17 (merged); #4–#13 (Dependabot, open).
     Measurement scripts for §9 and §16 were run outside the repository on 22 December 2026 and are described in the text.</p>
   <div class="foot"><b>O<i>PB</i></b><span>References</span><span class="pn"></span></div>
 </section>

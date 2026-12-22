@@ -218,7 +218,7 @@ img.shot { width: 100%; border: 1px solid var(--primary-10); border-radius: 5px;
     <li>Un registro de quince decisiones con su evidencia (§15).</li>
   </ul>
   <h2>1.5 Alcance y convenciones</h2>
-  <p>La revisión cubre el repositorio al 22 de diciembre de 2026: 37 commits en la rama principal, cinco pull requests fusionados (#1, #2, #3, #14, #15) y uno abierto (#17, que elimina una interfaz heredada).
+  <p>La revisión cubre el repositorio al 22 de diciembre de 2026: 37 commits en la rama principal, seis pull requests fusionados (#1, #2, #3, #14, #15 y, el mismo día, #17, que elimina una interfaz heredada).
     La aplicación tiene 10.665 líneas de Python y 5.539 de TypeScript, con 5.073 líneas de pruebas de Python y 399 de pruebas de frontend. No evalúa el ajuste comercial ni ofrece asesoría legal.
     Una <b>oportunidad</b> es un cliente emparejado con un tipo de servicio; un <b>nivel</b> es uno de tres grados de autonomía; la <b>puerta de consentimiento</b> es la verificación que supera
     todo mensaje saliente.</p>
@@ -388,13 +388,13 @@ img.shot { width: 100%; border: 1px solid var(--primary-10); border-radius: 5px;
       <li><b>Jul</b> Pruebas de cobertura.</li>
       <li><b>16 nov</b> Primera auditoría fusionada (PR #1).</li>
       <li><b>Nov</b> CI, pruebas de API, documentación y capturas (PR #2, #3).</li>
-      <li><b>21–22 dic</b> OCR de contratos (#14); segunda auditoría (#15); retiro de la interfaz heredada (#17, abierto).</li>
+      <li><b>21–22 dic</b> OCR de contratos (#14); segunda auditoría (#15); retiro de la interfaz heredada (#17, fusionado el 22 dic).</li>
     </ul>
     <ul class="small">
       <li>10.665 líneas de aplicación en Python</li>
       <li>5.073 líneas de pruebas en Python · 536 casos de prueba</li>
       <li>5.539 líneas de TypeScript · 399 de pruebas de frontend · 29 casos</li>
-      <li>15 routers · 12 páginas · 12 tablas · 37 commits</li>
+      <li>15 routers · 12 páginas · 12 tablas · 37 commits antes del #17</li>
     </ul>
   </div>
   <h2>5.6 Quién hizo el trabajo</h2>
@@ -730,9 +730,9 @@ img.shot { width: 100%; border: 1px solid var(--primary-10); border-radius: 5px;
     <tr><td>Documentación</td><td>Los documentos heredados de un README antiguo describían otro sistema (§12)</td><td>Reescritos; con pruebas</td></tr>
   </table>
   <p class="cap">Tabla 13. Hallazgos de la segunda auditoría. Las cuatro primeras filas tratan de fallos que parecían éxito.</p>
-  <h2>14.2 Retiro de la interfaz heredada (PR #17, abierto)</h2>
+  <h2>14.2 Retiro de la interfaz heredada (PR #17, fusionado)</h2>
   <p>La interfaz de Streamlit había sido reemplazada por React meses antes, pero seguía en el repositorio, mantenía la versión de Pillow por debajo de 11 (el origen de la mayoría de los 54 avisos de Pillow) y hacía que Docker ejecutara la aplicación equivocada.
-    La rama la elimina, hace que la API sirva el frontend compilado, construye una imagen de dos etapas y la ejecuta en CI. Pasaron nueve verificaciones; no está fusionado.</p>
+    La rama la elimina, hace que la API sirva el frontend compilado, construye una imagen de dos etapas y la ejecuta en CI. Pasaron nueve verificaciones y se fusionó el 22 de diciembre de 2026, después de la auditoría.</p>
   <h2>14.3 Lo que queda abierto, a propósito</h2>
   <table>
     <tr><th>Elemento</th><th>Por qué sigue abierto</th></tr>
@@ -766,7 +766,7 @@ img.shot { width: 100%; border: 1px solid var(--primary-10); border-radius: 5px;
     <tr><td>D-11</td><td>Las lecturas de baja calidad nunca sugieren «concedido»</td><td>El error costoso es contactar a quien se negó</td><td>Algunas concesiones reales requieren un clic</td></tr>
     <tr><td>D-12</td><td>Carga de contratos rechazada fuera del modo demo</td><td>No hay autenticación que proteja datos personales</td><td>Función no disponible en producción</td></tr>
     <tr><td>D-13</td><td>Pruebas que comparan la documentación con el código</td><td>La deriva había alcanzado a 11 documentos</td><td>Las verificaciones cubren afirmaciones, no sentido</td></tr>
-    <tr><td>D-14</td><td>Retirar la interfaz de Streamlit; servir React desde la API</td><td>Una sola interfaz; libera Pillow; Docker correcto</td><td>PR abierto; irreversible una vez fusionado</td></tr>
+    <tr><td>D-14</td><td>Retirar la interfaz de Streamlit; servir React desde la API</td><td>Una sola interfaz; libera Pillow; Docker correcto</td><td>Fusionado (#17); irreversible</td></tr>
     <tr><td>D-15</td><td>Eliminar seis dependencias sin uso; fijar la que faltaba</td><td>Menor superficie de ataque; instalación reproducible</td><td>Ninguno hallado</td></tr>
   </table>
   <p class="cap">Tabla 14. Las decisiones que dieron forma al sistema o a esta revisión. D-01 a D-07 son de la construcción original; de D-08 en adelante, de las auditorías.</p>
@@ -877,7 +877,7 @@ img.shot { width: 100%; border: 1px solid var(--primary-10); border-radius: 5px;
     <li><b>Validación cruzada agrupada</b> en el código de entrenamiento y en la cifra mostrada.</li>
     <li><b>Una definición de aceptación</b> en todas las pantallas.</li>
     <li><b>Piloto en sombra</b> con los datos de una agencia; medir relevancia, tiempo de edición y, más adelante, aceptación con intervalos.</li>
-    <li><b>Fusionar o cerrar el PR #17</b> y revisar los diez pull requests de Dependabot.</li>
+    <li><b>Revisar los diez pull requests abiertos de Dependabot.</b></li>
   </ol>
   <div class="box gold">
     <h4>La lección que se generaliza</h4>
@@ -907,7 +907,7 @@ img.shot { width: 100%; border: 1px solid var(--primary-10); border-radius: 5px;
   </ol>
   <h2>Registros del proyecto</h2>
   <p class="small">Documentación: <span class="mono">docs/</span> (APPLIED_AI, ARCHITECTURE, BUSINESS_VALUE, ENGINEERING, FEATURES, KNOWLEDGE_LEARNED, MODULE_REFERENCE, SETUP, TESTING). Planificación y gobernanza: <span class="mono">planning/</span>.
-    Pruebas: <span class="mono">tests/</span> y <span class="mono">frontend/src/**/*.test.*</span>. Pull requests del repositorio <span class="mono">OctavioPB/Hidden_Opportunities_Agent</span>: #1, #2, #3, #14, #15 (fusionados); #17 (abierto); #4–#13 (Dependabot, abiertos).
+    Pruebas: <span class="mono">tests/</span> y <span class="mono">frontend/src/**/*.test.*</span>. Pull requests del repositorio <span class="mono">OctavioPB/Hidden_Opportunities_Agent</span>: #1, #2, #3, #14, #15, #17 (fusionados); #4–#13 (Dependabot, abiertos).
     Los scripts de medición de §9 y §16 se ejecutaron fuera del repositorio el 22 de diciembre de 2026 y se describen en el texto.</p>
   <div class="foot"><b>O<i>PB</i></b><span>Referencias</span><span class="pn"></span></div>
 </section>
