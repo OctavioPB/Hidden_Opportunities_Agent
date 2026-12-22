@@ -3,7 +3,7 @@ python-dotenv==1.2.4
 
 # Synthetic data (scripts/seed_db.py, scripts/make_synthetic_contracts.py)
 pillow==13.0.0
-faker==24.9.0
+faker==40.83.0
 numpy==1.26.4
 pandas==2.2.2                 # required by shap; pinned to stay compatible with numpy 1.26
 
