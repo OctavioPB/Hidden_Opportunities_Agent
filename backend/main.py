@@ -12,6 +12,7 @@ sys.path.insert(0, str(Path(__file__).parent.parent))
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
+from fastapi.staticfiles import StaticFiles
 
 from src.db.schema import init_db, migrate_db
 from backend.routers import (
@@ -74,3 +75,21 @@ app.include_router(contracts.router,     prefix="/api")
 @app.get("/api/health")
 def health() -> dict:
     return {"status": "ok"}
+
+
+FRONTEND_DIST = Path(__file__).parent.parent / "frontend" / "dist"
+
+
+def mount_frontend(application: FastAPI, dist: Path = FRONTEND_DIST) -> bool:
+    """
+    Serve the built React app from this process (the Docker image does this).
+    Mounted last, so every /api route wins. Returns False when nothing is built:
+    in development the Vite server serves the UI instead.
+    """
+    if not (dist / "index.html").is_file():
+        return False
+    application.mount("/", StaticFiles(directory=dist, html=True), name="frontend")
+    return True
+
+
+mount_frontend(app)

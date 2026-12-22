@@ -29,7 +29,7 @@ npm run build                             # type-check + build
 | `test_contracts.py` | Contract extraction, review, renewals, consent gate. One test runs real OCR and is skipped without `TOMD_PYTHON` |
 | `test_docs.py` | The documentation against the code (below) |
 
-At the time of writing: 535 backend tests (534 run by default), 94% line coverage; 29 frontend tests,
+At the time of writing: 536 backend tests (535 run by default), 94% line coverage; 29 frontend tests,
 92% of lines. `python -m pytest --co -q` gives the current count.
 
 Frontend tests cover the API client, navigation to every page and the interactive behaviour of the

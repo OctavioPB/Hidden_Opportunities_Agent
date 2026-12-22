@@ -106,3 +106,30 @@ jobs:
           name: frontend-coverage
           path: frontend/coverage/
           if-no-files-found: ignore
+
+  docker:
+    name: Docker image
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Build the image
+        run: docker build -t hidden-opportunities .
+
+      # The container seeds the demo data, then serves the API and the built app on one port
+      - name: Run it and check both
+        run: |
+          docker run -d --name app -p 8000:8000 hidden-opportunities
+          for i in $(seq 1 60); do
+            curl -sf http://localhost:8000/api/health && break
+            sleep 2
+          done
+          curl -sf http://localhost:8000/api/health
+          curl -sf http://localhost:8000/ | grep -q 'id="root"'
+          curl -sf http://localhost:8000/api/opportunities | grep -q '"opportunity_type"'
+
+      - name: Container logs
+        if: failure()
+        run: docker logs app
+

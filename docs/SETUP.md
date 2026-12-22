@@ -144,9 +144,15 @@ ANTHROPIC_API_KEY=sk-ant-...
 
 ## Docker
 
-The Docker files (`Dockerfile`, `docker-compose.yml`) still start the **legacy Streamlit UI** on port 8501,
-not the FastAPI and React stack described here. Run the application locally as above until they are
-updated; see [KNOWLEDGE_LEARNED.md](KNOWLEDGE_LEARNED.md#73-smaller-items).
+```bash
+docker compose up --build
+```
+
+Open **http://localhost:8000**. One container seeds the demo data on first start, then serves the API and
+the built React app on the same port. `./data` and `./logs` are mounted, so the database survives restarts;
+delete `data/db` to start over. Settings come from `.env` if it exists. Contract OCR is not available in the
+container (it needs the separate Markdown Conversor environment), so the Contracts page shows upload as
+unavailable.
 
 ---
 

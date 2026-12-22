@@ -1,25 +1,27 @@
-FROM python:3.11-slim
+# Stage 1: build the React app
+FROM node:20-slim AS frontend
+WORKDIR /build
+COPY frontend/package.json frontend/package-lock.json ./
+RUN npm ci
+COPY frontend/ ./
+RUN npm run build
 
+# Stage 2: the API, which also serves the built app on the same port
+FROM python:3.11-slim
 WORKDIR /app
 
-# System deps for torch/transformers (Sprint 6) and reportlab (Sprint 7)
-RUN apt-get update && apt-get install -y --no-install-recommends \
-    gcc \
-    g++ \
-    libgomp1 \
+# OpenMP runtime used by scikit-learn
+RUN apt-get update && apt-get install -y --no-install-recommends libgomp1 \
     && rm -rf /var/lib/apt/lists/*
 
-# Install Python dependencies
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-# Copy project
 COPY . .
-
-# Ensure data dirs exist inside the container
+COPY --from=frontend /build/dist frontend/dist
 RUN mkdir -p data/db data/synthetic data/exports logs
 
-# Default: run the seed script then launch the Streamlit UI
-CMD ["bash", "-c", "python scripts/seed_db.py && streamlit run src/ui/app.py --server.port=8501 --server.address=0.0.0.0"]
+EXPOSE 8000
 
-EXPOSE 8501
+# Seed the demo data only the first time; a mounted data/ volume keeps it afterwards
+CMD ["sh", "-c", "[ -f data/db/opportunities.db ] || python scripts/seed_db.py; exec uvicorn backend.main:app --host 0.0.0.0 --port 8000"]
