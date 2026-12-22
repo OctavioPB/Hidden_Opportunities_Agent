@@ -63,9 +63,15 @@ locally, so CI failed at test collection. That failure then hid about thirty mor
 database.
 *Rule:* run the suite from a clean checkout before trusting it.
 
-**4.2 Dependencies need an owner.** `node_modules` was committed (2,502 files). `torch` and
-`transformers` are installed on every CI run and imported nowhere.
-*Rule:* every dependency has an import that justifies it.
+**4.2 Dependencies need an owner.** `node_modules` was committed (2,502 files). `torch`, `transformers`,
+`reportlab`, `responses`, `python-dateutil` and `rich` were installed on every CI run and imported nowhere;
+`torch` and `transformers` alone carried 48 known advisories. Meanwhile `stripe` was imported but not listed,
+so a production payment would have failed to import.
+*Rule:* every dependency has an import that justifies it, and every import has a dependency.
+
+**4.3 A fallback that fakes success is dangerous.** When Stripe failed, the code returned a placeholder
+payment URL, which would have been emailed to a client as if it worked.
+*Rule:* in production, a failed external call raises. Fallbacks belong to demo mode.
 
 ## 5. Testing the interface
 
@@ -85,6 +91,11 @@ walked every page and tab found 33 text styles below 3 : 1, including chart numb
 ![Dark mode after the fix](img/opportunities-dark.png)
 
 ## 6. Writing documentation
+
+**6.0 Documentation drifts unless it is tested.** A reference section kept function names, flags, a model
+file extension and a database table that no longer existed, and the overview page described rules with
+other thresholds. A test now checks the docs against the code ([ENGINEERING.md ED-11](ENGINEERING.md)).
+*Rule:* anything a test can verify, a test verifies.
 
 **6.1 Policy is not behaviour.** `GOVERNANCE.md` states limits that the code does not enforce, and
 production notes in the code describe features (nightly retraining, cancellation window) that do not
@@ -121,20 +132,20 @@ In both themes, gold, green and orange text on light surfaces, and white text on
 and badges, measure about 2.4–3.0 : 1. WCAG AA asks for 4.5 : 1 for text of this size. This is a palette
 decision.
 
-### 7.3 The in-app rules table disagrees with the code
-
-The Overview page describes conditions that `rules.py` does not use. For Landing Page Optimisation it
-says bounce > 60% and conversion < 1.5%; the code requires CTR > 4%, bounce > 70% and fewer than 2 pages
-per session. The code is what runs ([APPLIED_AI.md §2](APPLIED_AI.md#2-detection-rules)).
-
-### 7.4 Smaller items
+### 7.3 Smaller items
 
 - Proposal emails are sent as plain text but contain Markdown (`**`, `~~`).
-- One negotiation template mixes languages: "Would you like su account manager…".
 - The ROI dashboard and Pilot report compute acceptance rate differently; "ROI" is a conversion ratio.
 - The seasonal calendar lists Year-End Planning with ×1.00: no December multiplier exists for its types.
 - Running detection again from the Alert Feed repeats alerts already sent.
 - ML cross-validation includes augmented copies (see [APPLIED_AI.md §3](APPLIED_AI.md#3-acceptance-model)).
 - Docker files still start the legacy Streamlit UI.
+- Dependency advisories that remain: `pillow` (54) and `streamlit` (3) are held by the legacy UI, which pins
+  `pillow<11`; the API process does not parse untrusted images (contract OCR runs in the converter's own
+  environment). Dropping the legacy UI clears them. `scikit-learn` 1.4.2 and `pytest` 8.2.0 have one
+  advisory each; upgrading scikit-learn invalidates the saved model.
+- Development tooling (vite 5, vitest 2, jsdom) has 19 advisories, none in production dependencies
+  (`npm audit --omit=dev` reports 0). Fixing them needs major upgrades, which Dependabot has proposed.
+- The negotiation prompt asks the LLM for Spanish while the templates and the product are in English.
 - Some `test_sprint2` alert tests do not redirect `LOGS_DIR`, so running the suite appends to the real
   `logs/alerts.jsonl`.

@@ -250,8 +250,9 @@ def _create_stripe_link(
         }
 
     except Exception as e:
-        print(f"[payment_link] Stripe API call failed: {e}. Falling back to demo link.")
-        return _create_demo_link(proposal_id, proposal, amount)
+        # Never fall back to the demo URL here: this path runs only with real
+        # credentials, and a placeholder link would be emailed to a client as if it worked.
+        raise RuntimeError(f"Stripe could not create the payment link: {e}") from e
 
 
 def _payment_description(proposal: dict) -> str:

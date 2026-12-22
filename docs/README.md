@@ -2,8 +2,12 @@
 
 | Document | For | What it covers |
 |---|---|---|
+| [FEATURES.md](FEATURES.md) | Everyone | Every feature, the autonomy tiers and what is policy versus code, demo versus production |
+| [SETUP.md](SETUP.md) | Anyone installing it | Installation, configuration, Docker status |
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Engineers, architects | Components, the loop, scoring order, data model, autonomy tiers, security, deployment |
-| [ENGINEERING.md](ENGINEERING.md) | Contributors | Stack, layout, running, testing, CI, conventions, decision log (ED-01 – ED-10) |
+| [ENGINEERING.md](ENGINEERING.md) | Contributors | Stack, layout, running, CI, conventions, decision log (ED-01 – ED-11) |
+| [MODULE_REFERENCE.md](MODULE_REFERENCE.md) | Contributors | Layout, tables, configuration, each module's functions, scripts and their flags |
+| [TESTING.md](TESTING.md) | Contributors | How to run the tests, what each suite covers, the documentation tests |
 | [APPLIED_AI.md](APPLIED_AI.md) | AI/ML engineers, reviewers | Rules, acceptance model and its measured quality, text signals, LLM safeguards |
 | [BUSINESS_VALUE.md](BUSINESS_VALUE.md) | Agency leadership, sponsors | Problem, before/after, value drivers, how to read the figures, readiness |
 | [KNOWLEDGE_LEARNED.md](KNOWLEDGE_LEARNED.md) | Everyone maintaining the system | Lessons and **open findings** |

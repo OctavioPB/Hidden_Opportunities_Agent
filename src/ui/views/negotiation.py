@@ -35,13 +35,11 @@ from src.agents.negotiator import (
     get_thread,
     get_active_negotiations,
     get_negotiation_summary,
-    STATUS_ACTIVE, STATUS_ACCEPTED, STATUS_REJECTED, STATUS_ESCALATED,
-    NEG_INTENT_ACCEPT, NEG_INTENT_REJECT, NEG_INTENT_COUNTER, NEG_INTENT_INFO,
+    STATUS_ACCEPTED, NEG_INTENT_ACCEPT, NEG_INTENT_REJECT, NEG_INTENT_COUNTER, NEG_INTENT_INFO,
 )
 from src.agents.payment_link import create_payment_link, list_payment_links, get_payment_link
 from src.agents.feedback_loop import record_client_reply, INTENT_TOO_EXPENSIVE
 from src.agents.proposal_generator import get_all_proposals
-from src.data_sources.crm import get_all_clients
 from src.ui.components import page_header, section_header, production_badge
 
 

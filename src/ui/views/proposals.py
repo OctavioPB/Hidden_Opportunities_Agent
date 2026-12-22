@@ -35,10 +35,8 @@ from src.agents.proposal_generator import (
     approve_proposal,
     reject_proposal,
     update_proposal_body,
-    generate_proposal,
     generate_proposals_for_all,
 )
-from src.agents.scorer import score_all_clients
 from src.agents.rules import OPPORTUNITY_LABELS
 from src.ui.components import score_bar, production_badge, page_header
 
@@ -181,7 +179,6 @@ def _render_proposal_card(p: dict, idx: int) -> None:
             opp_conn = None
             try:
                 from src.db.schema import get_connection
-                import sqlite3
                 conn = get_connection()
                 metrics_row = conn.execute(
                     """

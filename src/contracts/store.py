@@ -142,7 +142,8 @@ def confirm_contract(contract_id: str, values: dict, confirmed_by: str) -> dict:
 
     conn = get_connection()
     conn.execute(
-        f"UPDATE contracts SET status='confirmed', {', '.join(f'{f}=?' for f in _FIELDS)}, "
+        # nosec B608: column names come from the fixed _FIELDS tuple, values are bound
+        f"UPDATE contracts SET status='confirmed', {', '.join(f'{f}=?' for f in _FIELDS)}, "  # nosec B608
         "confirmed_by=?, confirmed_at=? WHERE id=?",
         (*(values.get(f) for f in _FIELDS), confirmed_by.strip()[:100],
          datetime.now().isoformat(), contract_id),

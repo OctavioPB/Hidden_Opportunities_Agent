@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import json
 import os
-import subprocess
+import subprocess  # nosec B404
 from pathlib import Path
 
 import config
@@ -51,7 +51,7 @@ def convert_pdf(path: Path, mode: str = "auto") -> dict:
     env = {k: v for k, v in os.environ.items() if not k.endswith(("_API_KEY", "_SECRET_KEY", "_TOKEN"))}
     env["PYTHONIOENCODING"] = "utf-8"
     try:
-        proc = subprocess.run(
+        proc = subprocess.run(  # nosec B603: fixed argument list, interpreter path from configuration
             [config.TOMD_PYTHON, "-P", str(BRIDGE), str(path), mode],
             capture_output=True,
             text=True,

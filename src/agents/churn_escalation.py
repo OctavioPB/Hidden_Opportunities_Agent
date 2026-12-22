@@ -10,13 +10,13 @@ PRODUCTION → POSTs a Slack DM + creates a retention proposal draft.
 
 from __future__ import annotations
 
-import json
 import uuid
 from datetime import datetime, timedelta
 
 import config
 from src.db.schema import get_connection
 from src.jsonl import append_jsonl, read_jsonl
+from src.webhooks import post_json
 
 CHURN_ESC_LOG = config.LOGS_DIR / "churn_escalations.jsonl"
 DEDUP_WINDOW_DAYS = 7
@@ -136,23 +136,13 @@ def _escalate(client: dict) -> dict:
 
 
 def _send_slack_alert(record: dict) -> None:
-    import urllib.request
-    payload = json.dumps({
+    post_json({
         "text": record["message_to_manager"],
         "blocks": [{
             "type": "section",
             "text": {"type": "mrkdwn", "text": f"*⚠️ Churn Risk Alert*\n{record['message_to_manager']}"}
         }]
-    }).encode()
-    req = urllib.request.Request(
-        config.SLACK_WEBHOOK_URL,
-        data=payload,
-        headers={"Content-Type": "application/json"},
-    )
-    try:
-        urllib.request.urlopen(req, timeout=5)
-    except Exception as exc:
-        print(f"[churn] Slack send failed: {exc}")
+    })
 
 
 def get_escalation_log(limit: int = 50) -> list[dict]:

@@ -15,6 +15,7 @@ Optimisations applied:
 from __future__ import annotations
 
 import uuid
+import logging
 from datetime import datetime, timedelta
 
 from src.agents.rules import OpportunityResult, evaluate
@@ -24,6 +25,8 @@ from src.data_sources import meta_ads
 from src.data_sources import email_marketing
 from src.data_sources import seo
 from src.db.schema import get_connection
+
+logger = logging.getLogger(__name__)
 
 # ── TTL cache ─────────────────────────────────────────────────────────────────
 _cache_payload:    list[dict] | None = None
@@ -171,7 +174,7 @@ def score_all_clients() -> list[dict]:
                     ))
                     feat_indices.append(idx)
                 except Exception:
-                    pass
+                    logger.warning("No ML features for %s / %s", cid, opp.opportunity_type, exc_info=True)
 
     # ── Pass 2: batch ML inference — one predict_proba call for all rows ──────
     if feat_rows and _ml_model is not None:
@@ -182,7 +185,7 @@ def score_all_clients() -> list[dict]:
                 results[ri]["ml_probability"] = p
                 results[ri]["blended_score"]  = round(0.55 * p * 100 + 0.45 * results[ri]["score"], 1)
         except Exception:
-            pass
+            logger.warning("ML inference failed; scores fall back to the rules.", exc_info=True)
 
     # Learning loop: past replies from this client for this opportunity type
     # raise or lower the score (accepted +15 … escalated −30, clamped ±50)
@@ -190,6 +193,7 @@ def score_all_clients() -> list[dict]:
         from src.agents.feedback_loop import get_all_confidence_modifiers
         modifiers = get_all_confidence_modifiers()
     except Exception:
+        logger.warning("Could not load feedback modifiers; scores are unadjusted.", exc_info=True)
         modifiers = {}
     for r in results:
         delta = modifiers.get((r["client_id"], r["opportunity_type"]), 0.0)
@@ -203,7 +207,7 @@ def score_all_clients() -> list[dict]:
         from src.agents.seasonal_engine import apply_seasonal_boosts
         results = apply_seasonal_boosts(results)
     except Exception:
-        pass
+        logger.warning("Seasonal boosts skipped.", exc_info=True)
 
     _TIER_ORDER = {"high": 0, "medium": 1, "low": 2}
     sort_key    = "blended_score" if any(r.get("ml_probability") is not None for r in results) else "score"
