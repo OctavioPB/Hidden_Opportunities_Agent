@@ -27,7 +27,7 @@ database**; their production endpoints are documented in each module but not imp
 
 | Path | Responsibility |
 |---|---|
-| `frontend/` | React 18 + TypeScript. 12 pages, one HTTP client (`services/api.ts`), no state library |
+| `frontend/` | React 18 + TypeScript. 12 pages, one HTTP client (`frontend/src/services/api.ts`), no state library |
 | `backend/main.py`, `backend/routers/` | FastAPI app: 15 routers, error mapping |
 | `src/agents/rules.py` | The seven detection rules and suggested prices |
 | `src/agents/scorer.py` | Portfolio scoring, blending, caching, persistence |

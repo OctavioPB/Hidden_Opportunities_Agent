@@ -16,8 +16,8 @@ How to run, test and change the system.
 | Quality | pytest + coverage, Vitest + Testing Library, ruff, CodeQL |
 | Runtime | Python 3.11, Node 20 |
 
-`requirements.txt` also installs `torch`, `transformers`, `reportlab`, `streamlit` and `plotly`. The
-first three are not imported anywhere; the last two serve only the legacy UI.
+`requirements.txt` also installs `streamlit` and `plotly`, which serve only the legacy UI and are why
+`pillow` is capped below 11 (see [KNOWLEDGE_LEARNED.md](KNOWLEDGE_LEARNED.md#4-repository-hygiene)).
 
 ## 2. Repository layout
 
@@ -70,17 +70,18 @@ ruff check .
 cd frontend && npm run coverage && npm run build
 ```
 
-| Suite | Tests | What it covers |
-|---|---|---|
-| `test_sprint0` – `test_sprint7` | 313 | Features as first built |
-| `test_audit_fixes` | 37 | One regression test or more per audited defect |
-| `test_api` | 23 | The original 14 routers over HTTP |
-| `test_integrations` | 27 | Production-mode paths with fake providers; CLI scripts |
-| `test_contracts` | 44 | Extraction, converter process, review, renewals, consent gate. One test runs real OCR and is skipped without `TOMD_PYTHON` |
-| Frontend (Vitest) | 29 | API client, navigation to every page, interactive behaviour |
+| Suite | What it covers |
+|---|---|
+| `test_sprint0` – `test_sprint7` | Features as first built |
+| `test_audit_fixes` | One regression test or more per audited defect |
+| `test_api` | Every router except contracts, over HTTP |
+| `test_integrations` | Production-mode paths with fake providers; CLI scripts; webhooks |
+| `test_contracts` | Extraction, converter process, review, renewals, consent gate. One test runs real OCR and is skipped without `TOMD_PYTHON` |
+| `test_docs` | The documentation against the code |
+| Frontend (Vitest) | API client, navigation to every page, interactive behaviour |
 
-Measured when this was written: backend 94% of lines; frontend 92% of lines, 72% of branches and
-functions. The backend gate is in `pyproject.toml`, the frontend gates in `vite.config.ts`.
+Measured when this was written: 535 backend tests at 94% of lines; 29 frontend tests at 92% of lines,
+72% of branches and functions. The backend gate is in `pyproject.toml`, the frontend gates in `vite.config.ts`.
 
 ## 5. Continuous integration
 
@@ -141,3 +142,8 @@ environments unchanged and carries over improvements to the converter. Cost: one
 ### ED-10: Extracted terms are suggestions
 Rules, not an LLM, so contract text stays local. Nothing applies until a person confirms it, and a
 low-quality read never suggests consent.
+
+### ED-11: The documentation is tested
+Docs drift silently: a reference section had function names, flags and a model file extension that no
+longer existed. `tests/test_docs.py` checks links, paths, endpoints, snippets, flags, variables, log
+files and counts against the code, so a mismatch fails CI.
