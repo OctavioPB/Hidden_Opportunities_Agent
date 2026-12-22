@@ -22,7 +22,6 @@ from __future__ import annotations
 
 import sys
 import time
-from datetime import datetime
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent.parent.parent.parent))
 
@@ -30,7 +29,7 @@ import streamlit as st
 
 from src.agents.scorer import score_client, persist_opportunities, score_all_clients
 from src.agents.proposal_generator import (
-    generate_proposal, get_all_proposals, approve_proposal,
+    generate_proposal, approve_proposal,
 )
 from src.agents.email_sender import send_proposal_email, load_sent_log
 from src.agents.feedback_loop import (
@@ -43,7 +42,7 @@ from src.agents.feedback_loop import (
 from src.agents.auto_sender import (
     get_autonomy_tier, get_send_queue_summary, process_auto_send_queue,
 )
-from src.agents.rules import OPPORTUNITY_LABELS, SUGGESTED_PRICES
+from src.agents.rules import OPPORTUNITY_LABELS
 from src.data_sources.crm import get_demo_clients, get_all_clients
 from src.ui.components import score_bar, production_badge, page_header, section_header
 

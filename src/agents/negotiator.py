@@ -709,7 +709,7 @@ def _build_agent_message(
         base_price=base_price,
         offer_price=offer_price,
         discount_pct=int(discount * 100),
-        manager_note="su account manager",
+        manager_note="your account manager",
     )
 
 

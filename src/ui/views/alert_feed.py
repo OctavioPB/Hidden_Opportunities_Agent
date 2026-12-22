@@ -12,7 +12,7 @@ sys.path.insert(0, str(Path(__file__).parent.parent.parent.parent))
 
 import streamlit as st
 
-from src.agents.alerts import load_alert_log, dispatch, format_slack_message
+from src.agents.alerts import load_alert_log, dispatch
 from src.agents.scorer import score_all_clients
 from src.data_sources.crm import get_demo_clients
 from src.ui.components import slack_message_card, production_badge, page_header

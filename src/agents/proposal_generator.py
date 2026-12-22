@@ -490,8 +490,8 @@ def _render_template(opp_type: str, ctx: dict) -> tuple[str, str]:
         body    = tmpl["body"].replace("{" + str(e).strip("'") + "}", "N/A")
         try:
             body = body.format(**ctx)
-        except Exception:
-            pass
+        except (KeyError, IndexError, ValueError):
+            pass   # keep the body with the missing placeholder blanked out
 
     return subject, body
 

@@ -31,7 +31,7 @@ from src.ml.model import load_metadata, load_training_history, model_is_trained
 from src.ml.explainer import get_feature_importance
 from src.ml.inference import predict_for_all, get_inference_summary
 from src.agents.rules import OPPORTUNITY_LABELS
-from src.ui.components import production_badge, score_bar, page_header, section_header
+from src.ui.components import production_badge, page_header, section_header
 
 
 # ── Retrain helper ─────────────────────────────────────────────────────────────

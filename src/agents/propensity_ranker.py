@@ -41,7 +41,7 @@ def update_client_propensity_tiers() -> dict:
     stats = {
         r[0]: (r[1], r[2])
         for r in conn.execute(
-            f"""
+            """
             SELECT client_id,
                    COUNT(*)                                             AS n_total,
                    SUM(CASE WHEN outcome = 'accepted' THEN 1 ELSE 0 END) AS n_accepted
@@ -53,9 +53,10 @@ def update_client_propensity_tiers() -> dict:
                 FROM feedback_log fl
                 JOIN proposals p ON p.id = fl.proposal_id
             )
-            WHERE rn <= {RECENT_FEEDBACK_ROWS}
+            WHERE rn <= ?
             GROUP BY client_id
-            """
+            """,
+            (RECENT_FEEDBACK_ROWS,),
         ).fetchall()
     }
 

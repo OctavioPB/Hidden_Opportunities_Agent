@@ -46,8 +46,6 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          # CPU-only torch first: the default PyPI wheel bundles CUDA (~2.5 GB)
-          pip install "$(grep '^torch==' requirements.txt)" --index-url https://download.pytorch.org/whl/cpu
           pip install -r requirements.txt
 
       # data/db and the generated data/synthetic/*.json are not versioned;

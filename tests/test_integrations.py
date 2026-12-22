@@ -10,7 +10,6 @@ import json
 import sqlite3
 import sys
 import types
-import urllib.request
 from pathlib import Path
 from types import SimpleNamespace as NS
 
@@ -211,24 +210,39 @@ def test_whatsapp_paths(prod, monkeypatch):
 # ── Slack escalations ─────────────────────────────────────────────────────────
 
 def test_churn_and_escalation_post_to_slack(prod, monkeypatch):
-    posted = []
-    monkeypatch.setattr(urllib.request, "urlopen", lambda req, timeout: posted.append(json.loads(req.data)))
+    post = Recorder()
+    monkeypatch.setattr(httpx, "post", post)
     from src.agents.churn_escalation import _send_slack_alert
     from src.agents.feedback_loop import record_client_reply
 
     _send_slack_alert({"message_to_manager": "churn!"})
     record_client_reply("p1", "escalated", notes="angry")
 
-    assert posted[0]["text"] == "churn!"
-    assert "ESCALATION" in posted[1]["text"]
+    assert post.calls[0].json["text"] == "churn!"
+    assert "ESCALATION" in post.calls[1].json["text"]
 
 
-def test_churn_slack_failure_is_swallowed(prod, monkeypatch):
-    def fail(*_a, **_kw):
-        raise OSError("offline")
-    monkeypatch.setattr(urllib.request, "urlopen", fail)
+@pytest.mark.parametrize("url", ["", "http://hooks.invalid/x", "file:///etc/passwd"])
+def test_webhook_refuses_missing_or_non_https_urls(prod, monkeypatch, url):
+    post = Recorder()
+    monkeypatch.setattr(httpx, "post", post)
+    from src.webhooks import post_json
+
+    assert post_json({"text": "x"}, url=url) is False
+    assert post.calls == []
+
+
+def test_slack_failure_never_breaks_the_reply_that_was_recorded(prod, monkeypatch):
+    monkeypatch.setattr(httpx, "post", Recorder(error=httpx.ConnectError("offline")))
     from src.agents.churn_escalation import _send_slack_alert
+    from src.agents.feedback_loop import record_client_reply
+
     _send_slack_alert({"message_to_manager": "x"})
+    result = record_client_reply("p1", "escalated", notes="angry")      # used to raise after the commit
+
+    assert result["ok"] is True
+    status = sqlite3.connect(prod).execute("SELECT status FROM proposals WHERE id='p1'").fetchone()[0]
+    assert status == "rejected"
 
 
 # ── Stripe ────────────────────────────────────────────────────────────────────
@@ -252,14 +266,18 @@ def test_stripe_link(prod, monkeypatch):
     assert pl.list_payment_links()[0]["status"] == "paid"
 
 
-def test_stripe_failure_falls_back_to_demo_link(prod, monkeypatch):
+def test_stripe_failure_never_returns_a_fake_link(prod, monkeypatch):
     monkeypatch.setattr(config, "STRIPE_SECRET_KEY", "sk-test")
 
     def boom(**_):
         raise RuntimeError("stripe down")
     _fake_module(monkeypatch, "stripe", Price=NS(create=boom))
     from src.agents.payment_link import create_payment_link
-    assert create_payment_link("p1")["simulated"] is True
+
+    with pytest.raises(RuntimeError, match="Stripe could not create"):
+        create_payment_link("p1")
+    stored = sqlite3.connect(prod).execute("SELECT payment_link FROM proposals WHERE id='p1'").fetchone()[0]
+    assert stored is None                                   # nothing was stored for the client
 
 
 # ── LLM providers ─────────────────────────────────────────────────────────────

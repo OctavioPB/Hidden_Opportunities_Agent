@@ -364,13 +364,13 @@ function NlpPipelineDiagram() {
 
 function BusinessView() {
   const opps = [
-    { type: 'Landing Page Optimization', signals: 'High bounce rate (>60%) + low conversion rate (<1.5%)', price: '$350' },
-    { type: 'SEO Content Package',       signals: 'Low organic traffic + declining keyword rankings',         price: '$500' },
-    { type: 'Retargeting Campaign',      signals: 'High CTR but low conversion + no active retargeting',     price: '$400' },
-    { type: 'Email Automation',          signals: 'Low email open rate (<15%) + high pages/session',         price: '$300' },
-    { type: 'Express Reactivation',      signals: 'Client inactive in CRM for 90+ days',                     price: '$150' },
-    { type: 'Conversion Rate Audit',     signals: 'Ad spend >$1,000/mo with ROAS <2×',                       price: '$250' },
-    { type: 'Ad Budget Expansion',       signals: 'ROAS >4× + CTR >3% (ads are performing, budget is limiting)', price: '$400' },
+    { type: 'Landing Page Optimization', signals: 'CTR above 4%, bounce rate above 70% and fewer than 2 pages per session', price: '$350' },
+    { type: 'SEO Content Package',       signals: 'Over 1,000 organic visits a month, fewer than 20 ranked keywords and conversion below 1.5%', price: '$500' },
+    { type: 'Retargeting Campaign',      signals: 'Ad spend above $2,000 a month with ROAS below 2.5',        price: '$400' },
+    { type: 'Email Automation',          signals: 'Email open rate below 15%',                                price: '$300' },
+    { type: 'Express Reactivation',      signals: 'Client inactive for 45 days or more',                      price: '$150' },
+    { type: 'Conversion Rate Audit',     signals: 'CTR above 5% but conversion below 1%',                     price: '$250' },
+    { type: 'Ad Budget Expansion',       signals: 'ROAS above 4 with monthly ad spend under $800',            price: '$200' },
   ]
 
   const painPoints = [
@@ -396,22 +396,22 @@ function BusinessView() {
     {
       tier: 'A',
       label: 'Full Human Control',
-      condition: 'Any proposal',
-      action: 'Agent generates a draft and saves it. No email is sent without explicit human sign-off via the Proposals UI.',
+      condition: 'Score below 70',
+      action: 'Agent generates a draft and saves it. Nothing is sent without a person approving it in the Proposals page.',
       color: C.mid,
     },
     {
       tier: 'B',
       label: 'Human Approval Required',
-      condition: 'Score 70–89 OR suggested price > $200',
-      action: 'Agent notifies the account manager via Slack. Manager clicks Approve or Reject before any email is dispatched.',
+      condition: 'Score 70 or more, and not eligible for tier C',
+      action: 'A person approves, edits or rejects the draft in the Proposals page before any email is dispatched.',
       color: C.gold,
     },
     {
       tier: 'C',
       label: 'Autonomous Send',
-      condition: 'Score ≥ 90 AND price ≤ $200 AND repeat buyer',
-      action: 'Agent sends the email directly, BCC-ing the account manager. A 30-minute cancellation window is logged.',
+      condition: 'Score ≥ 90 and price ≤ $200 ($150 for reactivation), and a repeat buyer (reactivation is exempt)',
+      action: 'The auto-send queue sends it, BCC-ing the account manager. A cancellation window is planned but not implemented.',
       color: C.green,
     },
   ]
@@ -463,7 +463,7 @@ function BusinessView() {
           7 opportunity <em style={{ fontStyle: 'italic', color: 'var(--gold)' }}>types</em>
         </h2>
         <p style={{ fontFamily: 'var(--fb)', fontSize: 13, color: 'var(--mid)', lineHeight: 1.7, marginBottom: 20, maxWidth: 700 }}>
-          Each rule was derived from agency historical data and reflects a specific cross-channel signal combination. A client can trigger multiple rules in the same scan; all are ranked independently by score.
+          Each rule is a set of thresholds in rules.py that can be tuned per agency. A client can trigger multiple rules in the same scan; all are ranked independently by score.
         </p>
         <div style={{ overflowX: 'auto', borderRadius: 'var(--radius-md)', boxShadow: 'var(--shadow-card)', border: '1px solid var(--primary-10)' }}>
           <table style={{ width: '100%', borderCollapse: 'collapse' }}>

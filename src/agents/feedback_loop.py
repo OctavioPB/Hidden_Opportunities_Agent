@@ -27,7 +27,6 @@ Every recorded outcome becomes a training row for the predictive model.
 
 from __future__ import annotations
 
-import json
 import uuid
 from datetime import datetime, timedelta
 from typing import Any
@@ -35,6 +34,7 @@ from typing import Any
 import config
 from src.db.schema import get_connection
 from src.jsonl import append_jsonl, read_jsonl
+from src.webhooks import post_json
 
 # ── Valid reply intents ───────────────────────────────────────────────────────
 INTENT_ACCEPTED      = "accepted"
@@ -457,15 +457,9 @@ def _escalate_to_human(proposal: dict, notes: str, simulated: bool = False) -> d
 
 
 def _send_slack_escalation(alert: dict) -> None:
-    """Stub for production Slack webhook call."""
-    import urllib.request
-    payload = json.dumps({"text": alert["message"]}).encode()
-    req = urllib.request.Request(
-        config.SLACK_WEBHOOK_URL,
-        data=payload,
-        headers={"Content-Type": "application/json"},
-    )
-    urllib.request.urlopen(req, timeout=5)
+    """Production Slack webhook call. A failure is logged, not raised: the reply
+    has already been recorded by the time this runs."""
+    post_json({"text": alert["message"]})
 
 
 def _guess_manager_email(name: str) -> str:
