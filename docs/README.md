@@ -11,6 +11,7 @@
 | [APPLIED_AI.md](APPLIED_AI.md) | AI/ML engineers, reviewers | Rules, acceptance model and its measured quality, text signals, LLM safeguards |
 | [BUSINESS_VALUE.md](BUSINESS_VALUE.md) | Agency leadership, sponsors | Problem, before/after, value drivers, how to read the figures, readiness |
 | [KNOWLEDGE_LEARNED.md](KNOWLEDGE_LEARNED.md) | Everyone maintaining the system | Lessons and **open findings** |
+| [thesis/](thesis/README.md) | Reviewers, researchers | A 22-page critical review of the system, in English ([PDF](thesis/Thesis.pdf)) and Spanish ([PDF](thesis/Thesis-esp.pdf)) |
 
 Also: [planning/GOVERNANCE.md](../planning/GOVERNANCE.md) (autonomy policy),
 [planning/ROADMAP.md](../planning/ROADMAP.md).

@@ -1,0 +1,921 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hidden Opportunities Agent — Thesis</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300;1,9..144,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --primary: #003366; --primary-80: #1A4D80; --primary-60: #336699; --primary-30: #99BBDD; --primary-10: #E0EAF4;
+  --gold: #C8982A; --gold-light: #E8C46A; --dark: #1C1C2E; --mid: #6B7280; --light: #F4F6F9; --white: #FFFFFF;
+  --green: #27B97C; --green-ice: #E0F7EF; --red: #E03448; --red-ice: #FDE7EA; --orange: #F07020; --orange-ice: #FEF0E6;
+  --purple: #7C4DBD; --purple-ice: #EFE8F8;
+  --fd: 'Fraunces', Georgia, serif; --fb: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+}
+@page { size: Letter; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: var(--white); color: var(--dark); font-family: var(--fb);
+  font-size: 9.1pt; line-height: 1.43; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.page { width: 8.5in; height: 11in; padding: 0.5in 0.6in 0.66in; position: relative; overflow: hidden;
+  page-break-after: always; break-after: page; }
+.page::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+  background: linear-gradient(90deg, var(--primary), var(--gold)); }
+.foot { position: absolute; bottom: 0.32in; left: 0.62in; right: 0.62in; display: flex; justify-content: space-between;
+  font-size: 7.2pt; color: var(--mid); border-top: 1px solid var(--primary-10); padding-top: 5px; }
+.foot b { font-family: var(--fd); color: var(--primary); font-weight: 600; letter-spacing: .5px; }
+.foot b i { color: var(--gold); }
+.eyebrow { font-size: 7.4pt; letter-spacing: 3.5px; text-transform: uppercase; color: var(--gold); font-weight: 600;
+  display: flex; align-items: center; gap: 10px; margin: 0 0 4px; }
+.eyebrow::before { content: ""; width: 24px; height: 1px; background: var(--gold); display: inline-block; }
+h1 { font-family: var(--fd); font-weight: 300; font-size: 19pt; line-height: 1.1; color: var(--primary); margin: 0 0 6px; }
+h1 em { font-style: italic; color: var(--gold); }
+h2 { font-family: var(--fd); font-weight: 400; font-size: 11.6pt; color: var(--primary); margin: 8px 0 2px; }
+h3 { font-size: 9.6pt; font-weight: 600; color: var(--primary-80); margin: 8px 0 2px; }
+p { margin: 0 0 5px; text-align: justify; hyphens: auto; }
+.lead { font-size: 9.7pt; color: var(--primary-80); margin-bottom: 6px; }
+code, .mono { font-family: 'Cascadia Mono', Consolas, 'Courier New', monospace; font-size: 8.2pt; color: var(--primary-80);
+  background: var(--primary-10); padding: 0 3px; border-radius: 3px; }
+table { width: 100%; border-collapse: collapse; font-size: 7.8pt; margin: 3px 0 6px; }
+th { background: var(--primary); color: #fff; font-weight: 500; font-size: 6.9pt; letter-spacing: 1.1px; text-transform: uppercase;
+  text-align: left; padding: 3px 5px; }
+td { padding: 2.6px 5px; border-bottom: 1px solid var(--primary-10); vertical-align: top; }
+tr:nth-child(even) td { background: #F7FAFD; }
+td.n, th.n { text-align: right; white-space: nowrap; }
+.cap { font-size: 7.6pt; color: var(--mid); margin: -2px 0 8px; }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.cols3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+.box { background: var(--primary-10); border-left: 3px solid var(--primary); padding: 7px 11px; border-radius: 0 6px 6px 0; margin: 6px 0 8px; }
+.box.gold { background: #FBF4E4; border-left-color: var(--gold); }
+.box.red { background: var(--red-ice); border-left-color: var(--red); }
+.box.green { background: var(--green-ice); border-left-color: var(--green); }
+.box h4 { margin: 0 0 3px; font-size: 7.2pt; letter-spacing: 2.4px; text-transform: uppercase; color: var(--primary); }
+.box.gold h4 { color: #8A6512; } .box.red h4 { color: #9B1C2C; } .box.green h4 { color: #0D5C3A; }
+.box p, .box li { font-size: 8.1pt; margin-bottom: 2px; }
+ul, ol { margin: 0 0 6px 16px; padding: 0; } li { margin-bottom: 2px; }
+.badge { display: inline-block; padding: 0 7px; border-radius: 10px; font-size: 7pt; font-weight: 600; white-space: nowrap; }
+.b-acc { background: var(--green-ice); color: #0D5C3A; } .b-rej { background: var(--red-ice); color: #9B1C2C; }
+.b-pro { background: var(--orange-ice); color: #8A3A08; } .b-sup { background: #ECEEF2; color: #4B5563; }
+.b-na { background: var(--purple-ice); color: #4B2A85; }
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 8px 0; }
+.stat { background: var(--light); border-radius: 6px; padding: 7px 9px; }
+.stat .v { font-family: var(--fd); font-size: 17pt; font-weight: 300; color: var(--dark); line-height: 1; }
+.stat .v small { font-size: 8pt; color: var(--gold); font-family: var(--fb); }
+.stat .l { font-size: 6.8pt; letter-spacing: 1.6px; text-transform: uppercase; color: var(--mid); margin-top: 3px; }
+.bar { display: flex; align-items: center; gap: 8px; margin: 3px 0; font-size: 7.8pt; }
+.bar .lab { width: 190px; text-align: right; color: var(--mid); flex-shrink: 0; }
+.bar .track { flex: 1; height: 15px; background: var(--light); border-radius: 3px; overflow: hidden; }
+.bar .fill { height: 100%; border-radius: 3px; color: #fff; font-size: 7pt; font-weight: 600; display: flex; align-items: center; padding-left: 6px; }
+.flow { display: flex; flex-wrap: wrap; gap: 5px; align-items: stretch; margin: 6px 0; }
+.flow .st { flex: 1 1 0; min-width: 0; background: var(--primary-10); border-radius: 5px; padding: 5px 6px; font-size: 7.2pt; line-height: 1.3; }
+.flow .st b { display: block; color: var(--primary); font-size: 7.6pt; }
+.flow .st.g { background: #FBF4E4; } .flow .st.r { background: var(--red-ice); } .flow .st.gr { background: var(--green-ice); }
+.flow .ar { align-self: center; color: var(--gold); font-weight: 700; }
+img.shot { width: 100%; border: 1px solid var(--primary-10); border-radius: 5px; display: block; }
+.fig { margin: 4px 0 8px; }
+/* cover */
+.cover { background: var(--primary); color: #fff; padding: 0.9in 0.8in;
+  background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+  background-size: 48px 48px; }
+.cover::before { height: 6px; }
+.cover .series { font-size: 8pt; letter-spacing: 4px; text-transform: uppercase; color: var(--gold-light); }
+.cover h1 { color: #fff; font-size: 34pt; margin-top: 1.2in; }
+.cover h1 em { color: var(--gold-light); }
+.cover .sub { font-family: var(--fd); font-weight: 300; font-size: 13pt; color: #D7E3F0; max-width: 5.6in; margin-top: 14px; }
+.cover .ed { display: inline-block; margin-top: 22px; border: 1px solid var(--gold); color: var(--gold-light); padding: 4px 12px;
+  border-radius: 14px; font-size: 8pt; letter-spacing: 2.5px; text-transform: uppercase; }
+.cover .meta { position: absolute; bottom: 0.9in; left: 0.8in; right: 0.8in; display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 20px; }
+.cover .meta .k { font-size: 7pt; letter-spacing: 3px; text-transform: uppercase; color: var(--gold-light); margin-bottom: 4px; }
+.cover .meta .vv { font-size: 10pt; color: #fff; } .cover .meta .vv span { display: block; font-size: 8.5pt; color: #B8CBE0; }
+.cover .mono-mark { position: absolute; top: 0.85in; right: 0.8in; font-family: var(--fd); font-weight: 600; font-size: 22pt; color: #fff; }
+.cover .mono-mark i { color: var(--gold-light); }
+.cover .disc { margin-top: 26px; max-width: 5.8in; font-size: 8.4pt; color: #C9D7E6; border-left: 2px solid var(--gold); padding-left: 12px; }
+.toc { columns: 1; font-size: 9pt; }
+.toc div { display: flex; gap: 8px; padding: 3.2px 0; border-bottom: 1px dotted var(--primary-30); }
+.toc div span:first-child { width: 26px; color: var(--gold); font-weight: 600; }
+.toc div span:nth-child(2) { flex: 1; } .toc div span:last-child { color: var(--mid); }
+.kw { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+.kw span { font-size: 7pt; padding: 1px 8px; border-radius: 10px; background: var(--primary-10); color: var(--primary-80); }
+.small { font-size: 8pt; } .muted { color: var(--mid); }
+.page.tight { font-size: 8.75pt; line-height: 1.38; }
+.page.tight table { font-size: 7.5pt; } .page.tight td { padding: 2.2px 5px; }
+.page.tight .box p, .page.tight .box li { font-size: 7.8pt; }
+</style>
+</head>
+<body>
+<section class="page cover">
+  <div class="series">OPB Reference Series · Academic Review</div>
+  <div class="mono-mark">O<i>PB</i></div>
+  <h1>How much autonomy can a sales agent be given?<br><em>An engineering review</em></h1>
+  <div class="sub">A critical review of Hidden Opportunities Agent, an AI agent that finds upsell opportunities in a marketing agency's client
+    portfolio, drafts proposals and acts on the replies: its design, its implementation, two audits, and what the evidence does and
+    does not show.</div>
+  <div class="ed">Edition 1 · December 2026</div>
+  <div class="disc">This document is a technical and critical review, not a commercial proposal. Every figure comes from the project's
+    repository, from its test and CI runs, or from measurements made for this review and stated beside each table; published research
+    is cited in the references. All client data in the system is synthetic and every client reply is simulated, so no result says
+    anything about a real agency. Most of the audit, the tests and the documentation reviewed here were produced by an AI coding
+    assistant (Claude, Anthropic) working under the author's direction, a conflict of interest stated in §5.6.</div>
+  <div class="meta">
+    <div><div class="k">Author</div><div class="vv">Octavio Pérez Bravo<span>Data &amp; AI Strategy Architect</span></div></div>
+    <div><div class="k">Subject system</div><div class="vv">Hidden Opportunities Agent<span>Repository state of 22 Dec 2026</span></div></div>
+    <div><div class="k">Date</div><div class="vv">December 2026<span>Edition 1</span></div></div>
+  </div>
+</section>
+
+<section class="page tight" id="toc">
+  <div class="eyebrow">Contents</div>
+  <h1>Index</h1>
+  <div class="toc">
+    <div><span>—</span><span>Abstract</span><span class="tp" data-ref="abs"></span></div>
+    <div><span>1</span><span>Introduction: problem, research questions and scope</span><span class="tp" data-ref="s1"></span></div>
+    <div><span>2</span><span>Context: acts with consequences, and how automation fails</span><span class="tp" data-ref="s2"></span></div>
+    <div><span>3</span><span>Business value: a hypothesis, the arithmetic, and what is not yet value</span><span class="tp" data-ref="s3"></span></div>
+    <div><span>4</span><span>Theoretical framework: autonomy, leakage, explanation and debt</span><span class="tp" data-ref="s4"></span></div>
+    <div><span>5</span><span>Methodology: design science, an audit protocol, and who did the work</span><span class="tp" data-ref="s5"></span></div>
+    <div><span>6</span><span>Architecture: the loop and its invariants</span><span class="tp" data-ref="s6"></span></div>
+    <div><span>7</span><span>Detection and scoring: seven rules, a blend, three adjustments</span><span class="tp" data-ref="s7"></span></div>
+    <div><span>8</span><span>Autonomy and governance: what the code enforces and what it only states</span><span class="tp" data-ref="s8"></span></div>
+    <div><span>9</span><span>Learning from replies, and the acceptance model</span><span class="tp" data-ref="s9"></span></div>
+    <div><span>10</span><span>Text signals and scanned contracts</span><span class="tp" data-ref="s10"></span></div>
+    <div><span>11</span><span>The product surface</span><span class="tp" data-ref="s11"></span></div>
+    <div><span>12</span><span>Quality engineering: tests, CI and a test for the documentation</span><span class="tp" data-ref="s12"></span></div>
+    <div><span>13</span><span>First audit: nineteen defects that passing tests did not show</span><span class="tp" data-ref="s13"></span></div>
+    <div><span>14</span><span>Second audit: supply chain, failure paths, documentation and screens</span><span class="tp" data-ref="s14"></span></div>
+    <div><span>15</span><span>Decision register</span><span class="tp" data-ref="s15"></span></div>
+    <div><span>16</span><span>Evaluation: what was measured, with exact intervals</span><span class="tp" data-ref="s16"></span></div>
+    <div><span>17</span><span>Critical review: threats to validity, stated plainly</span><span class="tp" data-ref="s17"></span></div>
+    <div><span>18</span><span>Conclusion: answers, value today and next steps</span><span class="tp" data-ref="s18"></span></div>
+    <div><span>—</span><span>References</span><span class="tp" data-ref="refs"></span></div>
+  </div>
+  <div class="foot"><b>O<i>PB</i></b><span>Contents</span><span class="pn"></span></div>
+</section>
+
+<section class="page" id="abs">
+  <div class="eyebrow">Abstract</div>
+  <h1>What this review <em>asks and finds</em></h1>
+  <p class="lead">Hidden Opportunities Agent does something agencies rarely have time for: it checks every client every day, finds those who
+    would benefit from another service, writes the proposal, and learns from the reply. Because it can contact clients, the useful question
+    is not whether it detects opportunities but how far its autonomy can be trusted.</p>
+  <p>The system scores each client against seven rules, blends the score with a learned probability of acceptance, drafts a proposal, routes it
+    through three autonomy tiers (draft only, human approval, automatic send) and acts on the reply: follow-ups, a price negotiation with a
+    kill switch, churn alerts, CRM write-back, payment links and, in its latest version, scanned contracts read by OCR. It runs on synthetic data
+    behind a demo mode that logs outbound actions instead of performing them. The review follows it through design, implementation and two audits.</p>
+  <div class="stats">
+    <div class="stat"><div class="v">536</div><div class="l">backend tests, 94 % of lines</div></div>
+    <div class="stat"><div class="v">164 <small>→ 3</small></div><div class="l">known advisories in pinned dependencies</div></div>
+    <div class="stat"><div class="v">53 s <small>→ 2.7 s</small></div><div class="l">model-predictions endpoint, batched</div></div>
+    <div class="stat"><div class="v">0.72 <small>→ 0.65</small></div><div class="l">model AUC, naive vs grouped validation</div></div>
+  </div>
+  <div class="box gold">
+    <h4>Main findings</h4>
+    <ul>
+      <li><b>Policy is enforced in part.</b> Tier thresholds and, since this review, a client's refusal of automated messages are enforced in code and tested.
+        Of nine other statements in the governance document, none is enforced in full (§8).</li>
+      <li><b>The model's quality is overstated and its labels are circular.</b> Augmenting before cross-validation inflates AUC by 0.07, and a forest trained on the
+        rules' own noisy labels (AUC 0.56) does worse than the rules (0.69) (§9).</li>
+      <li><b>Nineteen defects survived 313 passing tests.</b> Almost all were found by reading code or running the system, not by a metric; several would have sent or
+        recorded the wrong thing in production (§13).</li>
+      <li><b>OCR of contracts is feasible, and safe only with a person in the loop.</b> Two clean scans were read correctly; a degraded one produced a sentence that, with
+        two words lost, would have turned a refusal into consent (§10).</li>
+      <li><b>Documentation had drifted from the code</b> in more than a dozen statements. A test now compares the two and fails when they disagree (§14).</li>
+    </ul>
+  </div>
+  <div class="box red">
+    <h4>What this review does not show</h4>
+    <p>Whether the agent creates value for a real agency, whether its detections match real opportunities, or how real clients react to its messages. There is no real
+      data, no real outcome and no real user in any figure.</p>
+  </div>
+  <div class="kw"><span>autonomy tiers</span><span>human in the loop</span><span>propensity model</span><span>data leakage</span><span>scanned contracts</span><span>OCR</span><span>consent</span><span>software audit</span><span>design science</span></div>
+  <div class="foot"><b>O<i>PB</i></b><span>Abstract</span><span class="pn"></span></div>
+</section>
+
+<section class="page" id="s1">
+  <div class="eyebrow">01 · Introduction</div>
+  <h1>A system that acts for a person must <em>earn</em> each permission</h1>
+  <p class="lead">Software that only recommends can be wrong cheaply. Software that sends, negotiates and records on someone's behalf cannot.</p>
+  <h2>1.1 Motivation</h2>
+  <p>A marketing agency holds, for every client, signals that more help would pay off: a campaign with a strong click-through rate whose visitors leave at once, a
+    client who has gone quiet, an ad budget too small for its return. No account manager reads every dashboard every day, so these signals go unseen, and the proposal
+    that would act on them takes longer to write than the manager has. An agent that detects, drafts and follows up closes that gap. It also gains the ability to do
+    harm that a report never had: contacting someone who refused contact, promising a price nobody approved, or telling the agency a message was sent when it was not.</p>
+  <h2>1.2 Problem statement</h2>
+  <p>The project asks how far such an agent's autonomy can be extended while every limit the agency sets stays a property of the code rather than of a document, and what
+    an engineering audit finds in a system whose own tests pass. A second question follows from the first: whether the evidence the system offers about itself
+    (accuracy figures, dashboards, coverage) can be believed.</p>
+  <h2>1.3 Research questions</h2>
+  <table>
+    <tr><th>RQ</th><th>Question</th><th>Answered in</th></tr>
+    <tr><td>RQ1</td><td>Can the limits on the agent's autonomy be enforced by code instead of stated as policy?</td><td>§6, §8, §16</td></tr>
+    <tr><td>RQ2</td><td>Does a learned acceptance model add predictive value over the rules it is blended with?</td><td>§7, §9, §16</td></tr>
+    <tr><td>RQ3</td><td>Can unstructured inputs (client messages, scanned contracts) be used without putting an unchecked error into an action?</td><td>§10, §16</td></tr>
+    <tr><td>RQ4</td><td>What does an audit find in a system whose tests pass, and which methods find it?</td><td>§12, §13, §14</td></tr>
+    <tr><td>RQ5</td><td>What is the system's value today, and what would show it?</td><td>§3, §17, §18</td></tr>
+  </table>
+  <h2>1.4 Contributions</h2>
+  <ul>
+    <li>A description of the system as built, separated from the intentions in its planning documents (§6–§11).</li>
+    <li>A list of nineteen defects found in a green codebase, each with the way it was found and the regression test that now holds it (§13).</li>
+    <li>A second audit of the supply chain, failure paths, documentation and screens, with measurements (§14).</li>
+    <li>A measurement of how much the model's reported quality is inflated by leakage, and a comparison against the rules that generated its labels (§9).</li>
+    <li>A design for reading scanned contracts in which nothing extracted acts until a person confirms it, with the safeguards that came from its failures (§10).</li>
+    <li>A decision register of fifteen decisions with their evidence (§15).</li>
+  </ul>
+  <h2>1.5 Scope and conventions</h2>
+  <p>The review covers the repository on 22 December 2026: 37 commits on the main branch, five merged pull requests (#1, #2, #3, #14, #15) and one open (#17, which removes a legacy
+    interface). The application is 10,665 lines of Python and 5,539 of TypeScript, with 5,073 lines of Python tests and 399 of frontend tests. It does not evaluate commercial
+    fit and gives no legal advice. An <b>opportunity</b> is a client paired with a service type; a <b>tier</b> is one of three autonomy levels; the <b>consent gate</b> is the check
+    every outbound message passes.</p>
+  <div class="foot"><b>O<i>PB</i></b><span>1 · Introduction</span><span class="pn"></span></div>
+</section>
+
+<section class="page" id="s2">
+  <div class="eyebrow">02 · Context</div>
+  <h1>Acts with consequences, and <em>how automation fails</em></h1>
+  <h2>2.1 Where the signals live</h2>
+  <p>Agency data is spread over web analytics, ad platforms, email marketing, search tools and the CRM. In the system these are five adapters that all read one SQLite database
+    filled with synthetic data; the real endpoints are documented in each module but <b>not implemented</b>. This matters for every claim about production: what is described as
+    "the production path" is, for data, an intention. Text signals come from emails, call transcripts and CRM notes, also synthetic.</p>
+  <h2>2.2 The agent's work as a sequence of acts</h2>
+  <p>Not every step carries the same risk. The first two cost nothing if wrong; from the third on, a mistake reaches a person outside the agency.</p>
+  <table>
+    <tr><th>Act</th><th>If it is wrong</th><th>Can it be undone?</th></tr>
+    <tr><td>Detect an opportunity</td><td>A manager sees a poor suggestion</td><td>Yes, ignore it</td></tr>
+    <tr><td>Draft a proposal</td><td>A manager edits or rejects it</td><td>Yes</td></tr>
+    <tr><td>Send an email or WhatsApp message</td><td>A client is contacted who should not be, or twice, or with an error</td><td><span class="badge b-rej">No</span></td></tr>
+    <tr><td>Follow up after silence</td><td>A client who declined keeps receiving messages</td><td><span class="badge b-rej">No</span></td></tr>
+    <tr><td>Negotiate a price</td><td>A discount nobody approved is offered in writing</td><td><span class="badge b-rej">No</span></td></tr>
+    <tr><td>Issue a payment link</td><td>The client is sent a link that cannot be paid</td><td><span class="badge b-rej">No</span></td></tr>
+    <tr><td>Record revenue and a CRM deal</td><td>Reports show money that was never received</td><td><span class="badge b-pro">Costly</span></td></tr>
+  </table>
+  <p class="cap">Table 1. The acts an agent performs, ordered by when a mistake leaves the building.</p>
+  <h2>2.3 How outbound automation fails</h2>
+  <p>Five failure modes recur in the rest of this review, and each was found in this system at least once:</p>
+  <div class="cols">
+    <ul>
+      <li><b>False success.</b> An action is recorded as done when it was not (a follow-up marked sent that could never have been sent, §13).</li>
+      <li><b>False authority.</b> A refusal is read as an acceptance, or a limit is stated but not enforced (§8, §13).</li>
+      <li><b>Fabricated result.</b> A fallback returns something plausible instead of failing, such as a placeholder payment link (§14).</li>
+    </ul>
+    <ul>
+      <li><b>Unstoppable repetition.</b> Automation continues after the person it targets has answered (§13).</li>
+      <li><b>Invisible failure.</b> An exception is swallowed, so nothing in the interface or the log shows that a step did not run (§13, §14).</li>
+      <li><b>Evidence that flatters.</b> A metric reports quality that the design cannot have measured (§9, §16).</li>
+    </ul>
+  </div>
+  <h2>2.4 Why the data is synthetic</h2>
+  <p>Client metrics, messages, contracts and replies are generated. That keeps real people out of a system that can contact them, and it lets the review run the whole loop. It also
+    removes the possibility of measuring anything about the world: replies were simulated by the reviewer, so acceptance rates, revenue and time saved shown in the screenshots
+    illustrate the reports, not the agent (§17).</p>
+  <div class="box">
+    <h4>Consent is a precondition, not a feature</h4>
+    <p>Automated marketing messages are subject to consent and anti-spam rules in most jurisdictions. This review does not interpret them; it treats a client's recorded refusal
+      as a hard stop, and asks whether the code can honour one.</p>
+  </div>
+  <div class="foot"><b>O<i>PB</i></b><span>2 · Context</span><span class="pn"></span></div>
+</section>
+<section class="page" id="s3">
+  <div class="eyebrow">03 · Business value</div>
+  <h1>A value hypothesis, the arithmetic, and <em>what is not yet value</em></h1>
+  <h2>3.1 Hypothesis</h2>
+  <p>An agent that reviews every client daily turns attention into proposals, and an agent that follows up turns silence into answers. If acceptance of the resulting proposals is
+    even modest, the added revenue and the manager time saved justify the effort of running it. The hypothesis has three parts, none tested: that detections are relevant, that drafts
+    are good enough to approve with light editing, and that clients accept at a useful rate.</p>
+  <h2>3.2 Value drivers</h2>
+  <ul>
+    <li><b>Coverage.</b> The same seven checks run on every client on every run, not on the clients someone remembers.</li>
+    <li><b>Time per proposal.</b> The dashboard credits <b>18 minutes saved per proposal</b>. That is a constant in the code (<span class="mono">proposals × 18 / 60</span>), not a measurement.</li>
+    <li><b>Follow-through.</b> Silence schedules two follow-ups (at 7 and 14 days) instead of being dropped.</li>
+    <li><b>A record.</b> What was offered, at what price, and what the client answered, kept in one place.</li>
+    <li><b>Earlier retention action.</b> Churn wording in client messages reaches the account manager with a draft check-in.</li>
+  </ul>
+  <h2>3.3 The arithmetic, and only the arithmetic</h2>
+  <p>In the simulated run behind the screenshots, 15 accepted proposals brought $3,620, an average of $241. Taking that figure as a unit price (the price list runs from $150 to $500),
+    monthly revenue is volume × acceptance × $241. The table is a way to see which assumptions carry the result, not a forecast.</p>
+  <table>
+    <tr><th>Proposals sent per month</th><th class="n">at 5 % accepted</th><th class="n">at 10 %</th><th class="n">at 20 %</th><th class="n">Manager time credited (18 min each)</th></tr>
+    <tr><td>50</td><td class="n">$603</td><td class="n">$1,205</td><td class="n">$2,410</td><td class="n">15 h</td></tr>
+    <tr><td>100</td><td class="n">$1,205</td><td class="n">$2,410</td><td class="n">$4,820</td><td class="n">30 h</td></tr>
+    <tr><td>200</td><td class="n">$2,410</td><td class="n">$4,820</td><td class="n">$9,640</td><td class="n">60 h</td></tr>
+  </table>
+  <p class="cap">Table 2. Illustrative revenue by volume and acceptance rate at $241 per accepted proposal. No acceptance rate for a real agency has been measured; a payback point needs the cost of running the agent, which is also unmeasured.</p>
+  <h2>3.4 What is not yet value</h2>
+  <div class="cols">
+    <ul>
+      <li>There is no real acceptance rate. The simulated one depends on replies the reviewer chose.</li>
+      <li>The price list was set in a planning workshop and never tested with clients.</li>
+      <li>The dashboard's "ROI" is revenue divided by pipeline: a conversion ratio with no cost in it.</li>
+    </ul>
+    <ul>
+      <li>Two screens report different acceptance rates for the same data: 36.6 % (15 of 41) on the ROI dashboard and 45.5 % (15 of 33) on the pilot report, because they count "sent" differently (§14).</li>
+      <li>Revenue is recorded when a reply is marked accepted, not when payment arrives.</li>
+    </ul>
+  </div>
+  <h2>3.5 Cost and position</h2>
+  <p>Running the demo needs one computer and no paid service. Language models are optional and used for one paragraph per proposal and for negotiation text; their cost was not measured.
+    A production deployment would add an email provider, a payment provider, a CRM and messaging, per their prices, plus the engineering of real data connectors, authentication and the
+    governance items of §8.</p>
+  <div class="box gold">
+    <h4>The route this review recommends</h4>
+    <p>A <b>shadow pilot</b>: connect one or two real data sources, generate opportunities and drafts, send nothing, and compare what account managers would have chosen. Three measures:
+      the share of opportunities judged relevant, the editing time per draft, and (once sending is allowed) acceptance against the agency's current baseline.</p>
+  </div>
+  <div class="foot"><b>O<i>PB</i></b><span>3 · Business value</span><span class="pn"></span></div>
+</section>
+
+<section class="page" id="s4">
+  <div class="eyebrow">04 · Theoretical framework</div>
+  <h1>Autonomy, leakage, explanation and <em>debt</em></h1>
+  <p class="lead">Six ideas from the literature organise the rest of the review. Each is applied in the chapter named in the last column.</p>
+  <table>
+    <tr><th>Idea</th><th>Source</th><th>What it says</th><th>Where it shows up</th></tr>
+    <tr><td>Levels of automation</td><td>Parasuraman, Sheridan &amp; Wickens (2000)</td><td>Automation is not all-or-nothing: each stage (information, analysis, decision, action) can be automated to a different degree, and the right degree depends on the consequence of error.</td><td>Tiers A, B, C (§8)</td></tr>
+    <tr><td>Random forests; imbalanced evaluation</td><td>Breiman (2001); Saito &amp; Rehmsmeier (2015)</td><td>Ensembles of decision trees give good tabular accuracy; with rare positives, ROC alone flatters and precision–recall must be read too.</td><td>Acceptance model; 20.5 % positives (§9)</td></tr>
+    <tr><td>Additive explanations</td><td>Lundberg &amp; Lee (2017)</td><td>SHAP assigns each feature a contribution to one prediction. It explains the model, not the world.</td><td>Explanation screen (§9, §11)</td></tr>
+    <tr><td>Data leakage</td><td>Kaufman, Rosset, Perlich &amp; Stitelman (2012)</td><td>Information from outside the training example, or from the validation fold, makes estimates optimistic and invisible to the usual checks.</td><td>Augmenting before cross-validation (§9)</td></tr>
+    <tr><td>Hidden technical debt</td><td>Sculley et al. (2015)</td><td>ML systems accumulate glue code, unused dependencies, configuration and feedback loops that cost more than the model.</td><td>Unused packages, silent excepts (§14)</td></tr>
+    <tr><td>OCR with confidence</td><td>Smith (2007)</td><td>Tesseract returns words with confidences; a low value says "look again", not "wrong".</td><td>Contract reading (§10)</td></tr>
+  </table>
+  <p class="cap">Table 3. Concepts used, and where each is applied.</p>
+  <h2>4.1 Three working principles</h2>
+  <div class="cols3">
+    <div class="box"><h4>Autonomy is per act</h4><p>Detecting and drafting may be automatic. Sending, negotiating and charging need a limit that the code, not a document, enforces.</p></div>
+    <div class="box"><h4>Verify the verifier</h4><p>Tests, coverage and accuracy figures can be circular. A green check shows that something ran, not that it was right, and the evidence has to be read.</p></div>
+    <div class="box"><h4>A fallback must not fake success</h4><p>When a step cannot be done, the correct output is a visible failure. A plausible substitute turns an error into an incident.</p></div>
+  </div>
+  <h2>4.2 Supporting methods</h2>
+  <ul>
+    <li><b>Exact binomial intervals</b> (Clopper &amp; Pearson, 1934) on every proportion, because the samples here are small and a bare 100 % says little (§16).</li>
+    <li><b>Design science</b> (Hevner et al., 2004): an artefact built against a stated problem and judged against explicit criteria; <b>architecture decision records</b> (Nygard, 2011) for choices that are costly to reverse (§5, §15).</li>
+    <li><b>Contrast</b> as defined by WCAG 2.1 (success criterion 1.4.3, 4.5 : 1 for body text) for the interface audit (§14).</li>
+    <li><b>Continuous integration</b> (Humble &amp; Farley, 2010): every change passes lint, tests, coverage gates, static analysis and a container build before merging (§12).</li>
+  </ul>
+  <div class="box gold">
+    <h4>A limit of the literature used here</h4>
+    <p>The references explain why the questions matter; none of them measures a sales agent. There is no benchmark for this task, so the review compares the system with its own
+      earlier states and with the plans it set for itself, not with another product.</p>
+  </div>
+  <div class="foot"><b>O<i>PB</i></b><span>4 · Theoretical framework</span><span class="pn"></span></div>
+</section>
+
+<section class="page" id="s5">
+  <div class="eyebrow">05 · Methodology</div>
+  <h1>Design science, an audit protocol, and <em>who did the work</em></h1>
+  <h2>5.1 Approach</h2>
+  <p>The review is design-science research (Hevner et al., 2004) applied to an existing artefact: the system is the artefact, its stated behaviour and plans are the criteria, and two audits
+    are the evaluation. Decisions are recorded as short entries in <span class="mono">docs/ENGINEERING.md</span> and in pull-request descriptions; §15 consolidates fifteen of them.</p>
+  <h2>5.2 Audit protocol</h2>
+  <table>
+    <tr><th>#</th><th>Step</th><th>Method</th></tr>
+    <tr><td>1</td><td>Baseline</td><td>Run the tests, the linter and the type checker. At the start: 313 tests passing, ruff and tsc clean.</td></tr>
+    <tr><td>2</td><td>Read</td><td>Read each module and each SQL statement against the behaviour it is meant to have, looking for the failure modes of §2.3.</td></tr>
+    <tr><td>3</td><td>Run</td><td>Start the system on an isolated copy of the database; call every router; drive a browser through every page, in both themes, and read the screenshots.</td></tr>
+    <tr><td>4</td><td>Analyse</td><td>Static analysis (ruff, CodeQL for Python, TypeScript and workflows, bandit); dependency audit (pip-audit for pinned versions, npm audit).</td></tr>
+    <tr><td>5</td><td>Measure</td><td>Time the slow paths; compute contrast for every text style on every page; compute intervals and the leakage experiment of §9.</td></tr>
+    <tr><td>6</td><td>Reproduce</td><td>Rebuild a clean Python 3.11 environment from <span class="mono">requirements.txt</span> and run the whole suite; reproduce CI in a clean copy of the repository.</td></tr>
+    <tr><td>7</td><td>Pin</td><td>Give each defect a regression test, open a pull request, and require the CI checks (nine at the end) before merging.</td></tr>
+  </table>
+  <p class="cap">Table 4. The protocol, in the order it was applied.</p>
+  <h2>5.3 Measurement rules</h2>
+  <table>
+    <tr><th>Rule</th><th>Practice</th></tr>
+    <tr><td>Intervals on every rate</td><td>Exact Clopper–Pearson 95 %. Ranges over five shuffles are reported as ranges, not as intervals.</td></tr>
+    <tr><td>Isolation of runs</td><td>Tests use temporary databases and redirect each log path; live runs use a copy, so the project's own database and logs are not touched.</td></tr>
+    <tr><td>Claims checked against code</td><td>A test compares the documentation with the code (§12).</td></tr>
+    <tr><td>Before and after</td><td>Every performance and advisory figure is stated with its value before the change.</td></tr>
+  </table>
+  <h2>5.4 Timeline and size</h2>
+  <div class="cols">
+    <ul class="small">
+      <li><b>Apr 2026</b> Sprints 0–7: rules, alerts, proposals, autonomy, ML, text signals, negotiation.</li>
+      <li><b>29 May</b> React migration and seven roadmap features.</li>
+      <li><b>Jul</b> Coverage testing.</li>
+      <li><b>16 Nov</b> First audit merged (PR #1).</li>
+      <li><b>Nov</b> CI, API tests, documentation and screenshots (PR #2, #3).</li>
+      <li><b>21–22 Dec</b> Contract OCR (#14); second audit (#15); legacy UI removal (#17, open).</li>
+    </ul>
+    <ul class="small">
+      <li>10,665 lines of Python application</li>
+      <li>5,073 lines of Python tests · 536 test cases</li>
+      <li>5,539 lines of TypeScript · 399 of frontend tests · 29 cases</li>
+      <li>15 routers · 12 pages · 12 tables · 37 commits</li>
+    </ul>
+  </div>
+  <h2>5.6 Who did the work</h2>
+  <div class="box red">
+    <h4>Conflict of interest, stated</h4>
+    <p>The author owns the product. Most of the code, including the fixes, tests and documentation examined here, was written with an AI coding assistant working under the author's direction.
+      The builder and the evaluator are therefore not independent. The safeguards are mechanical: every change passed CI, CodeQL and an automated review; the author decided what to keep
+      (for example, removing the legacy interface); and findings are tied to runs and files that anyone can repeat. No lawyer, agency or end user took part.</p>
+  </div>
+  <div class="foot"><b>O<i>PB</i></b><span>5 · Methodology</span><span class="pn"></span></div>
+</section>
+
+<section class="page" id="s6">
+  <div class="eyebrow">06 · Architecture</div>
+  <h1>The loop, and the <em>invariants</em> that hold it</h1>
+  <div class="flow">
+    <div class="st"><b>1 Detect</b>Seven rules over each client's latest metrics</div><div class="ar">›</div>
+    <div class="st"><b>2 Score</b>Blend, feedback, season, tier</div><div class="ar">›</div>
+    <div class="st g"><b>3 Draft</b>Template, optional LLM paragraph</div><div class="ar">›</div>
+    <div class="st r"><b>4 Tier</b>A draft · B approve · C send</div><div class="ar">›</div>
+    <div class="st r"><b>5 Send</b>Consent gate, then email or WhatsApp</div><div class="ar">›</div>
+    <div class="st gr"><b>6 Reply</b>Follow-up, negotiate, close, escalate</div>
+  </div>
+  <p class="cap">Figure 1. The loop. The shaded steps are the ones with consequences outside the agency (§2.2).</p>
+  <h2>6.1 Components</h2>
+  <table>
+    <tr><th>Layer</th><th>Choice</th><th>Notes</th></tr>
+    <tr><td>Interface</td><td>React 18, TypeScript (strict), Vite</td><td>12 pages, one typed client, no state library, pages loaded on first visit</td></tr>
+    <tr><td>API</td><td>FastAPI, 15 routers</td><td>Thin routers over the agents; agent errors become 400 or 404 with a message</td></tr>
+    <tr><td>Storage</td><td>SQLite (WAL, foreign keys on)</td><td>12 tables; append-only JSONL logs for every integration</td></tr>
+    <tr><td>Decision</td><td>Rules, random forest, SHAP</td><td>Rules always available; the model only adjusts ordering</td></tr>
+    <tr><td>Language</td><td>Keyword lexicons; optional LLM</td><td>LLM used only for one proposal paragraph and negotiation text</td></tr>
+    <tr><td>Contracts</td><td>Tesseract through a separate converter</td><td>Own Python 3.12 process; no document leaves the machine</td></tr>
+  </table>
+  <p class="cap">Table 5. Components as built. The data adapters read the same database; real data connectors are not implemented.</p>
+  <h2>6.2 Invariants</h2>
+  <p>An invariant is a sentence about the system that a test can contradict. Six frame the later chapters.</p>
+  <table>
+    <tr><th>Invariant</th><th>How it is held</th><th>Status</th></tr>
+    <tr><td>In demo mode nothing leaves the machine</td><td>Every integration checks the mode at call time. A language model is still called if a key is set; demo mode does not gate it.</td><td><span class="badge b-pro">Partial</span></td></tr>
+    <tr><td>Every message the agent generates passes the consent gate</td><td>Email, follow-ups (scheduling and sending), WhatsApp and the pilot send; one test attacks every path (§8).</td><td><span class="badge b-acc">Enforced</span></td></tr>
+    <tr><td>In production a failed external call fails visibly</td><td>Email and Stripe raise; Slack failures are logged because state is already committed.</td><td><span class="badge b-acc">Enforced</span></td></tr>
+    <tr><td>A closed negotiation is a row</td><td>Terminal states are written as thread entries, because readers detect closure from them (§13).</td><td><span class="badge b-acc">Enforced</span></td></tr>
+    <tr><td>A conversation under way keeps its opportunity open</td><td>"Too expensive" and "ignored" do not mark an opportunity rejected, so detection cannot duplicate it.</td><td><span class="badge b-acc">Enforced</span></td></tr>
+    <tr><td>The documentation matches the code</td><td>A test checks links, paths, endpoints, snippets, flags, variables, log files and counts (§12).</td><td><span class="badge b-acc">Enforced</span></td></tr>
+  </table>
+  <div class="foot"><b>O<i>PB</i></b><span>6 · Architecture</span><span class="pn"></span></div>
+</section>
+
+<section class="page" id="s7">
+  <div class="eyebrow">07 · Detection and scoring</div>
+  <h1>Seven rules, a blend, and <em>three adjustments</em></h1>
+  <h2>7.1 The rules</h2>
+  <table>
+    <tr><th>Opportunity</th><th>Fires when</th><th class="n">Price</th></tr>
+    <tr><td>Express reactivation</td><td>Client inactive 45 days or more</td><td class="n">$150</td></tr>
+    <tr><td>Email automation</td><td>Email open rate below 15 %</td><td class="n">$300</td></tr>
+    <tr><td>Conversion rate audit</td><td>CTR above 5 % but conversion below 1 %</td><td class="n">$250</td></tr>
+    <tr><td>Landing page optimisation</td><td>CTR above 4 %, bounce above 70 % and fewer than 2 pages per session</td><td class="n">$350</td></tr>
+    <tr><td>Retargeting campaign</td><td>Ad spend above $2,000 a month with ROAS below 2.5</td><td class="n">$400</td></tr>
+    <tr><td>Ad budget expansion</td><td>ROAS above 4 with monthly ad spend below $800</td><td class="n">$200</td></tr>
+    <tr><td>SEO content</td><td>Over 1,000 organic visits a month, fewer than 20 ranked keywords, conversion below 1.5 %</td><td class="n">$500</td></tr>
+  </table>
+  <p class="cap">Table 6. The rules and their price, from the code. Each returns a 0–100 score that grows with how far the metrics exceed the thresholds, plus a one-sentence rationale. A metric that is missing is treated as absent.</p>
+  <h2>7.2 Scoring order</h2>
+  <div class="flow">
+    <div class="st"><b>Rules</b>score 0–100 per opportunity</div><div class="ar">›</div>
+    <div class="st"><b>Blend</b>0.55 × model prob. × 100 + 0.45 × rule score</div><div class="ar">›</div>
+    <div class="st g"><b>Feedback</b>± points from past replies</div><div class="ar">›</div>
+    <div class="st g"><b>Season</b>× 1.08 to × 1.20 by type and month</div><div class="ar">›</div>
+    <div class="st gr"><b>Order</b>propensity tier, then score</div>
+  </div>
+  <p class="cap">Figure 2. The scoring pipeline. The interface shows the rule score with feedback and season applied; the model's probability influences the ordering, not the number on the card.</p>
+  <div class="cols">
+    <div>
+      <h3>Feedback modifier (sum of the last ten replies, capped ±50)</h3>
+      <table>
+        <tr><th>Reply</th><th class="n">Points</th></tr>
+        <tr><td>Accepted</td><td class="n">+15</td></tr><tr><td>Needs more information</td><td class="n">+3</td></tr>
+        <tr><td>Too expensive</td><td class="n">−8</td></tr><tr><td>Ignored</td><td class="n">−10</td></tr>
+        <tr><td>Rejected</td><td class="n">−20</td></tr><tr><td>Escalated (complaint)</td><td class="n">−30</td></tr>
+      </table>
+    </div>
+    <div>
+      <h3>Propensity tier (acceptance rate, last 20 replies)</h3>
+      <table>
+        <tr><th>Tier</th><th>Rule</th></tr>
+        <tr><td>High</td><td>50 % or more accepted</td></tr>
+        <tr><td>Medium</td><td>20–49 %, or fewer than three replies</td></tr>
+        <tr><td>Low</td><td>below 20 %</td></tr>
+      </table>
+      <p class="small muted">Clients are listed by tier first, so a high-propensity client's weaker opportunity outranks a low-propensity client's stronger one.</p>
+    </div>
+  </div>
+  <h2>7.3 Cost of running it</h2>
+  <p>Scoring loads every client's latest metrics in one query and returns from a five-minute cache afterwards. On the project's 155-client database the opportunities endpoint answered in
+    98 ms cold and 2 ms cached (117 opportunities, one machine, one measurement). An earlier version made six queries per client and one explainer build per prediction; §13 gives the
+    measured effect of changing that.</p>
+  <div class="box gold">
+    <h4>Reading the rules honestly</h4>
+    <p>The thresholds come from a planning workshop on "agency averages" and have never been calibrated against outcomes. The accuracy page, which shows 14 of 14 expected opportunities
+      found and no extras on ten labelled clients, measures agreement of the rules with cases written alongside them. It is a regression check, not an accuracy figure (§16).</p>
+  </div>
+  <div class="foot"><b>O<i>PB</i></b><span>7 · Detection and scoring</span><span class="pn"></span></div>
+</section>
+<section class="page" id="s8">
+  <div class="eyebrow">08 · Autonomy and governance</div>
+  <h1>Three tiers, and <em>nine promises</em> the code only partly keeps</h1>
+  <h2>8.1 The tiers</h2>
+  <table>
+    <tr><th>Tier</th><th>Condition</th><th>What the agent does</th></tr>
+    <tr><td><span class="badge b-na">A</span></td><td>Score below 70</td><td>Drafts a proposal and waits. Nothing is sent.</td></tr>
+    <tr><td><span class="badge b-pro">B</span></td><td>Score 70 or more, and not C</td><td>Drafts and asks a manager to approve. Sending needs a click.</td></tr>
+    <tr><td><span class="badge b-acc">C</span></td><td>Score 90 or more, price at most $200 ($150 for reactivation), and a repeat client (reactivation is exempt)</td><td>May send without approval, still through the consent gate.</td></tr>
+  </table>
+  <p class="cap">Table 7. Tiers as coded. The scoring behind them is described in §7; the tier is stored with each proposal so that a reviewer can see why it was or was not sent.</p>
+  <p>The structure follows Parasuraman et al. (2000): the risk of an act sets the automation level, and the highest level is reserved for small, repeated, low-consequence acts. The thresholds are
+    planning choices, not results. The unattended path is exercised by unit tests only; it has not been used on real clients.</p>
+  <h2>8.2 What the governance document promises, and what the code does</h2>
+  <table>
+    <tr><th>Policy statement (planning/GOVERNANCE.md)</th><th>In the code</th></tr>
+    <tr><td>Discounts never exceed 15 %</td><td><span class="badge b-rej">No</span> The negotiation agent can offer 20 %.</td></tr>
+    <tr><td>A client is contacted at most N times in a period</td><td><span class="badge b-rej">No</span> No contact limit exists.</td></tr>
+    <tr><td>Opt-out is honoured immediately</td><td><span class="badge b-rej">No</span> No opt-out field or channel. A rejection or complaint stops follow-ups; nothing else does.</td></tr>
+    <tr><td>Three rejections pause the client</td><td><span class="badge b-rej">No</span> Three rejections lower the score through the feedback modifier. They do not pause.</td></tr>
+    <tr><td>A sent proposal can be cancelled within a window</td><td><span class="badge b-rej">No</span> No window; a sent proposal cannot be revoked.</td></tr>
+    <tr><td>Every send needs approval</td><td><span class="badge b-pro">Partly</span> Proposals do (outside tier C). Follow-ups are sent by the scheduler without a click.</td></tr>
+    <tr><td>Client data is anonymised before a language model sees it</td><td><span class="badge b-rej">No</span> Prompts include the client name and metrics.</td></tr>
+    <tr><td>An audit log records the model version and the basis of each decision</td><td><span class="badge b-pro">Partly</span> The score, tier and rationale are stored; the model version and the feedback applied are not.</td></tr>
+    <tr><td>Contact requires documented consent</td><td><span class="badge b-pro">Partly</span> Enforced for contracts that exist; see below.</td></tr>
+  </table>
+  <p class="cap">Table 8. Eight of nine commitments are unmet or partly met. The document was written before the code and never reconciled with it.</p>
+  <h2>8.3 The consent gate</h2>
+  <div class="cols">
+    <div>
+      <p>A client's contract may say whether marketing contact is allowed. A reader (§10) extracts that clause; a person confirms it; and
+        <span class="mono">check_may_message</span> then refuses any outbound message to a client whose contract says no. It sits in front of the
+        email sender, follow-up scheduling and sending, WhatsApp, and the pilot send, and a single test tries each path.</p>
+      <p>Where there is no contract, the default is to allow, so that a new installation behaves as before. A stricter mode, <span class="mono">REQUIRE_CONTRACT_CONSENT=true</span>,
+        refuses any client without a confirmed grant.</p>
+    </div>
+    <div class="box red">
+      <h4>What this does not make safe</h4>
+      <p>There is <b>no authentication</b> on the API. Anyone who can reach the server can approve and send. Contract upload therefore refuses to run outside demo mode, because it
+        would accept documents with personal data from anyone. Until sign-in, roles and an audit trail exist, the system is a demonstration, whatever its tier logic says.</p>
+    </div>
+  </div>
+  <div class="foot"><b>O<i>PB</i></b><span>8 · Autonomy and governance</span><span class="pn"></span></div>
+</section>
+
+<section class="page" id="s9">
+  <div class="eyebrow">09 · Learning and the model</div>
+  <h1>A model that learned the rules, and <em>an estimate that was too good</em></h1>
+  <h2>9.1 What is trained, on what</h2>
+  <p>A random forest estimates the probability that a detected opportunity is accepted. Its training set has <b>2,620 rows</b>: 60 simulated real outcomes, 70 labelled opportunities,
+    2,100 synthetic rows generated from the rules, and 390 noisy copies of the real ones. 20.5 % are positive. Features describe the opportunity and the client's metrics and history.</p>
+  <h2>9.2 What the synthetic rows teach</h2>
+  <div class="stats">
+    <div class="stat"><b>0.692</b><span>AUC of "a rule fired" alone, on the synthetic rows</span></div>
+    <div class="stat"><b>0.556</b><span>AUC of a forest trained and cross-validated on synthetic rows only</span></div>
+    <div class="stat"><b>0.76 / 0.10</b><span>P(positive | rule fired) / P(positive | no rule)</span></div>
+  </div>
+  <p>The synthetic label is generated from whether the rule fired, with noise. A model trained on it recovers that relationship and little else: it has learned the author's rules back.
+    The 2,100 rows are 80 % of the training set, so the forest's confident-looking probabilities are largely the rules restated.</p>
+  <h2>9.3 The leakage that raised the estimate</h2>
+  <p>The training code augmented the data with noisy copies <i>before</i> cross-validation. Copies of the same real row landed in both the training and validation folds, so the validation
+    fold contained near-duplicates of what the model had seen (Kaufman et al., 2012). Repeating the experiment with copies kept in the fold of their original (grouped folds):</p>
+  <table>
+    <tr><th>Evaluation</th><th class="n">AUC (5-fold)</th><th class="n">Range over 5 shuffles</th></tr>
+    <tr><td>Naive: augment, then split (the code as found)</td><td class="n">0.721</td><td class="n">0.715 – 0.730</td></tr>
+    <tr><td>Grouped: copies stay with their source row</td><td class="n">0.650</td><td class="n">0.647 – 0.653</td></tr>
+    <tr><td><b>Inflation</b></td><td class="n"><b>+0.071</b></td><td class="n">no overlap between the ranges</td></tr>
+  </table>
+  <p class="cap">Table 9. The same data and model, with and without leakage. 0.72 was displayed in the interface; 0.65 is the honest number for this training set.</p>
+  <h2>9.4 A fresh installation</h2>
+  <p>On a newly seeded 80-client database the same procedure gave an AUC of <b>0.587</b>, average precision 0.237 (a model with no skill would score about the positive rate), precision 0.243, recall 0.253
+    and F1 0.248 on 2,380 rows. The model is nearer a rule restatement than a predictor. With real histories it could become one, but this has not been tested.</p>
+  <div class="cols">
+    <div class="box"><h4>What the model is used for</h4><p>A weight of 0.55 in the blend and the propensity tier. SHAP values explain individual predictions in the interface. The batched explainer made the page
+      answer in 2.7 s instead of 53 s for 594 predictions.</p></div>
+    <div class="box gold"><h4>What was not fixed</h4><p>The training code (<span class="mono">src/ml/model.py</span>) still cross-validates the augmented set with shuffled folds, so the interface shows the inflated figure. The grouped procedure is measured by a script outside the repository, not adopted in the code.</p></div>
+  </div>
+  <div class="foot"><b>O<i>PB</i></b><span>9 · Learning and the model</span><span class="pn"></span></div>
+</section>
+
+<section class="page" id="s10">
+  <div class="eyebrow">10 · Text signals and contracts</div>
+  <h1>Lexicons for messages, and <em>OCR with a safeguard</em> for contracts</h1>
+  <h2>10.1 Text signals</h2>
+  <p>Client messages are scanned for five kinds of signal by keyword lexicons: price, results, churn, urgency and interest. On the demo data they produced 572 signals (price 140, results 183, churn 52,
+    urgency 0, interest 96). The lexicon for urgency matched nothing in the generated messages. A churn signal escalates to the account manager. Lexicons are transparent and testable, and they miss sarcasm,
+    negation outside a short window, and languages other than English and Spanish.</p>
+  <h2>10.2 Contract reading</h2>
+  <div class="flow">
+    <div class="st"><b>1 Upload</b>PDF or image, demo mode only</div><div class="ar">›</div>
+    <div class="st"><b>2 Convert</b>Separate process: Tesseract</div><div class="ar">›</div>
+    <div class="st g"><b>3 Extract</b>Rules: dates, term, notice, consent</div><div class="ar">›</div>
+    <div class="st r"><b>4 Confirm</b>A person checks and corrects</div><div class="ar">›</div>
+    <div class="st gr"><b>5 Use</b>Renewal dates; consent gate</div>
+  </div>
+  <p class="cap">Figure 3. Contract flow. Reading is a suggestion; the human step records the decision.</p>
+  <p>The converter is the author's Markdown Conversor, run as a separate Python 3.12 process so its heavy dependencies stay out of the application's environment and no document leaves the machine.
+    Extraction is rule-based: labelled dates, term and notice periods, and a consent clause. The reading never changes behaviour by itself: only a confirmed record does.</p>
+  <h2>10.3 What was measured</h2>
+  <table>
+    <tr><th>Test</th><th class="n">Result</th><th class="n">95 % interval</th></tr>
+    <tr><td>Clean scans: fields correct (two contracts)</td><td class="n">12 of 12</td><td class="n">73.5 – 100 %</td></tr>
+    <tr><td>Clean scans: consent decision correct</td><td class="n">2 of 2</td><td class="n">15.8 – 100 %</td></tr>
+    <tr><td>Poor scan (skewed, faded, noisy): fields correct</td><td class="n">1 of 6</td><td class="n">0.4 – 64.1 %</td></tr>
+    <tr><td>Poor scan wrongly suggested "granted" after the safeguard</td><td class="n">0 of 1</td><td class="n">0 – 97.5 %</td></tr>
+  </table>
+  <p class="cap">Table 10. Three synthetic contracts, rendered to images. Time per clean scan was 4–5 s (first call 9.7 s).</p>
+  <div class="box red">
+    <h4>A defect found by the experiment</h4>
+    <p>On the poor scan the reader recovered only the notice period, and from a garbled sentence it <b>suggested that consent was granted</b>. The safeguard now never suggests
+      "granted" from a low-quality read, and warns when the client's name is not found in the document. The cost of the opposite error, wrongly suggesting a refusal, is a missed message; this one is a message to someone who refused.</p>
+  </div>
+  <p class="small muted">Three documents, synthetic and well formed, are a smoke test. They say nothing about real contracts, in other layouts or languages, with signatures, stamps and handwriting.</p>
+  <div class="foot"><b>O<i>PB</i></b><span>10 · Text signals and contracts</span><span class="pn"></span></div>
+</section>
+
+<section class="page tight" id="s11">
+  <style>#s11 img.shot{height:1.75in;object-fit:cover;object-position:top left}#s11 .fig{margin:2px 0 4px}</style>
+  <div class="eyebrow">11 · Product surface</div>
+  <h1>Twelve pages, <em>seen in use</em></h1>
+  <p>The screenshots were captured from the running system on seeded demo data (80 clients, 62 opportunities, 572 text signals), in the light theme except where noted.</p>
+  <div class="cols">
+    <div class="fig"><img class="shot" src="../img/opportunities.png" alt="Opportunities page"><div class="cap">Opportunities: ranked list, score, tier, price and rationale.</div></div>
+    <div class="fig"><img class="shot" src="../img/proposals.png" alt="Proposals page"><div class="cap">Proposals: draft, approve, send; the tier is shown for each.</div></div>
+  </div>
+  <div class="cols">
+    <div class="fig"><img class="shot" src="../img/contracts.png" alt="Contracts page"><div class="cap">Contracts: upload, read, confirm; renewal and consent.</div></div>
+    <div class="fig"><img class="shot" src="../img/ml-model.png" alt="Model page"><div class="cap">Model: training metrics and importances (the inflated estimate of §9).</div></div>
+  </div>
+  <div class="cols">
+    <div class="fig"><img class="shot" src="../img/roi-dashboard.png" alt="ROI dashboard"><div class="cap">ROI dashboard: revenue, acceptance, hours credited.</div></div>
+    <div class="fig"><img class="shot" src="../img/negotiation.png" alt="Negotiation page"><div class="cap">Negotiation: threads, counter-offers, closing.</div></div>
+  </div>
+  <div class="cols">
+    <div class="fig"><img class="shot" src="../img/churn.png" alt="Churn page"><div class="cap">Churn: escalations (blank before the fix of §14).</div></div>
+    <div class="fig"><img class="shot" src="../img/opportunities-dark.png" alt="Opportunities in dark theme"><div class="cap">Dark theme, after the contrast fixes.</div></div>
+  </div>
+  <p class="small muted">Not shown: overview, alerts, client detail, follow-ups, pilot, pilot report, accuracy, text signals, seasonal calendar and model explanation (all in docs/img/).</p>
+  <div class="foot"><b>O<i>PB</i></b><span>11 · Product surface</span><span class="pn"></span></div>
+</section>
+
+<section class="page" id="s12">
+  <div class="eyebrow">12 · Quality engineering</div>
+  <h1>Tests, gates, and <em>checks that check the checks</em></h1>
+  <h2>12.1 The suite</h2>
+  <table>
+    <tr><th>Layer</th><th>Tool</th><th>Size</th><th>Gate</th></tr>
+    <tr><td>Backend</td><td>pytest, pytest-cov</td><td>536 test cases (535 run; 1 opt-in real-OCR test skipped)</td><td>90 % line coverage</td></tr>
+    <tr><td>Frontend</td><td>Vitest, Testing Library</td><td>29 tests</td><td>85 % lines and statements; 65 % branches and functions</td></tr>
+    <tr><td>Documentation</td><td>pytest (<span class="mono">tests/test_docs.py</span>)</td><td>88 checks (8 per document × 11)</td><td>Part of the backend run</td></tr>
+    <tr><td>Static</td><td>ruff, tsc, bandit, CodeQL</td><td>Python, TypeScript, workflows</td><td>CI fails on findings</td></tr>
+    <tr><td>Supply chain</td><td>pip-audit, npm audit, Dependabot</td><td>Pinned versions</td><td>Reviewed; 3 advisories accepted (§14)</td></tr>
+    <tr><td>Container</td><td>Docker build and smoke</td><td>Image starts and serves the page</td><td>CI job</td></tr>
+  </table>
+  <p class="cap">Table 11. The nine CI checks on the last pull request: lint, backend, frontend, docker, CodeQL (three analyses plus the summary check) and the automated review.</p>
+  <h2>12.2 How coverage was first read</h2>
+  <div class="cols">
+    <div>
+      <p>The first CI run reported <b>1 %</b> coverage. A collection error in one test module hid about thirty failing tests behind it, so the percentage did not mean "untested"; it meant
+        "did not run". After the error was fixed and the failures resolved, coverage read 83 % and, with targeted tests for the new paths, 94.3 %.</p>
+      <p>Test counts grew from 313 to 373, 400, 444 and 536 across the work. Frontend tests grew from none to 29, with 92 % line coverage and 72 % for branches and functions.</p>
+    </div>
+    <div class="box gold">
+      <h4>Coverage is evidence of execution only</h4>
+      <p>The tests pin behaviour that was found wrong (§13) and behaviour that was designed. They do not show that the rules, tiers or proposals are <i>good</i>. Several were written to confirm the code, by the same hand
+        that fixed it. That is why the review adds measured experiments (§9, §10, §16) alongside the counts.</p>
+    </div>
+  </div>
+  <h2>12.3 A test of the documentation</h2>
+  <p>The documentation described a system that was not the one built: three follow-ups instead of two, a cancel window that did not exist, functions and flags that were never written, a table
+    that was never created. A test now reads each Markdown file and verifies what it claims: relative links and image paths resolve; backticked file paths exist; API paths belong to a route; code snippets compile; environment
+    variables are read by the code; log files and counts match. On first run it failed 9 of 88 checks, all in documents inherited from an earlier README; they were corrected.</p>
+  <h2>12.4 Isolation</h2>
+  <p>Tests use temporary databases and redirect log files, so a run does not touch the project's own data. Tests that exercise OCR and external services use fakes or an explicit opt-in marker.</p>
+  <div class="foot"><b>O<i>PB</i></b><span>12 · Quality engineering</span><span class="pn"></span></div>
+</section>
+<section class="page tight" id="s13">
+  <div class="eyebrow">13 · First audit</div>
+  <h1>Nineteen defects, and the <em>speed</em> of one page</h1>
+  <p>Found by reading code, running every router, and driving the interface; each now has a regression test. The sample is the work of one audit, not a defect rate.</p>
+  <table class="small">
+    <tr><th>#</th><th>Defect</th><th>Consequence</th></tr>
+    <tr><td>1</td><td>Follow-up delivery swallowed exceptions and still marked the message sent</td><td>In production, follow-ups were never delivered</td></tr>
+    <tr><td>2</td><td>Follow-ups continued after a rejection or complaint</td><td>Contact after a "no"</td></tr>
+    <tr><td>3</td><td>A finished follow-up sequence could restart</td><td>Repeated contact</td></tr>
+    <tr><td>4</td><td>Negation read as acceptance ("can't accept", "not ideal" matched "deal")</td><td>Deals closed that were refused</td></tr>
+    <tr><td>5</td><td>Killed or escalated negotiations stayed active</td><td>Agent kept negotiating after escalation</td></tr>
+    <tr><td>6</td><td>Accepted negotiation recorded no revenue and linked the list price</td><td>Revenue understated</td></tr>
+    <tr><td>7</td><td>Alerts showed zero metrics and a link to the old Streamlit port</td><td>Unusable alerts</td></tr>
+    <tr><td>8</td><td>One NULL metric crashed the whole opportunities list</td><td>Page failed for all clients</td></tr>
+    <tr><td>9</td><td>Single-client and portfolio activity metrics disagreed for 148 of 155 clients</td><td>Two truths on screen</td></tr>
+    <tr><td>10</td><td><span class="mono">ml_probability</span> never persisted</td><td>Model output lost</td></tr>
+    <tr><td>11</td><td>Revoking could pull a sent proposal back to draft</td><td>State inconsistent with reality</td></tr>
+    <tr><td>12</td><td>A sent follow-up could be cancelled</td><td>State inconsistent with reality</td></tr>
+    <tr><td>13</td><td>Seasonal boost applied in the wrong months</td><td>Mis-ranked opportunities</td></tr>
+    <tr><td>14</td><td>A propensity of 0.0 was replaced by 0.5</td><td>Worst clients treated as neutral</td></tr>
+    <tr><td>15</td><td><span class="mono">seed --reset</span> failed on a foreign key</td><td>Could not reset</td></tr>
+    <tr><td>16</td><td>Analytics double-counted</td><td>Inflated totals</td></tr>
+    <tr><td>17</td><td>A Greek "Δ" print raised on the Windows console after the database write</td><td>Crash after a commit</td></tr>
+    <tr><td>18</td><td>Placeholder keys (<span class="mono">sk-...</span>) treated as real</td><td>Calls with fake credentials</td></tr>
+    <tr><td>19</td><td>Validation errors returned as opaque 500s</td><td>Unhelpful failures</td></tr>
+  </table>
+  <p class="cap">Table 12. First-audit defects. Defects 1–6 are the ones that change what a client experiences.</p>
+  <h2>13.1 One slow page</h2>
+  <div class="stats">
+    <div class="stat"><b>53.2 s → 2.7 s</b><span>model predictions page, 594 predictions (batched SHAP)</span></div>
+    <div class="stat"><b>111 → 1</b><span>metrics requests when opening the proposals page</span></div>
+    <div class="stat"><b>98 ms / 2 ms</b><span>opportunities, cold / cached, 117 rows</span></div>
+    <div class="stat"><b>2.28 s</b><span>daily job over 80 clients</span></div>
+  </div>
+  <div class="foot"><b>O<i>PB</i></b><span>13 · First audit</span><span class="pn"></span></div>
+</section>
+
+<section class="page" id="s14">
+  <div class="eyebrow">14 · Second audit</div>
+  <h1>Fake success, drifting documents, and <em>what is still open</em></h1>
+  <h2>14.1 Findings fixed (PR #15)</h2>
+  <table>
+    <tr><th>Area</th><th>Finding</th><th>Fix</th></tr>
+    <tr><td>Payments</td><td>A Stripe failure returned a placeholder payment link</td><td>The failure raises</td></tr>
+    <tr><td>Slack</td><td>A webhook failure could raise after the database commit</td><td><span class="mono">src/webhooks.py</span>: https-only helper that logs</td></tr>
+    <tr><td>Error handling</td><td>Four silent <span class="mono">except: pass</span></td><td>Logged</td></tr>
+    <tr><td>SQL</td><td>A value interpolated into a query in the propensity ranker</td><td>Parametrised</td></tr>
+    <tr><td>Text</td><td>Negotiation template mixed two languages</td><td>Corrected</td></tr>
+    <tr><td>Dependencies</td><td>164 known advisories in 8 pinned packages (pillow 54, transformers 27, torch 21, python-multipart 7, streamlit 3, scikit-learn 1, pytest 1, python-dotenv 1)</td><td>Upgrades and removal: 3 remain</td></tr>
+    <tr><td>Dependencies</td><td>Six packages never imported (torch, transformers, reportlab, responses, python-dateutil, rich); one imported but unlisted (stripe)</td><td>Removed; stripe pinned</td></tr>
+    <tr><td>Static analysis</td><td>bandit: 2 B608 (reviewed, not injectable), 2 B310 (unrestricted URL open)</td><td>B310 fixed via the helper</td></tr>
+    <tr><td>Interface</td><td>The in-app rules table disagreed with the code (for example Ad Budget Expansion $400 vs $200)</td><td>Corrected</td></tr>
+    <tr><td>Interface</td><td>The Churn tab was blank: it read fields the endpoint does not return</td><td>Reads <span class="mono">/churn/escalations</span></td></tr>
+    <tr><td>Accessibility</td><td>33 low-contrast styles in dark mode</td><td>25 fixed</td></tr>
+    <tr><td>Documentation</td><td>Documents inherited from an old README described the wrong system (§12)</td><td>Rewritten; tested</td></tr>
+  </table>
+  <p class="cap">Table 13. Second-audit findings. The first four rows are about failure that looked like success.</p>
+  <h2>14.2 Removing the legacy interface (PR #17, open)</h2>
+  <p>The Streamlit interface had been replaced by React months before, but it remained in the repository, held the Pillow version below 11 (the source of most of the 54 Pillow advisories) and made Docker run the wrong application.
+    The branch deletes it, makes the API serve the built frontend, builds a two-stage image and runs the image in CI. Nine checks passed on it; it is not merged.</p>
+  <h2>14.3 Left open, on purpose</h2>
+  <table>
+    <tr><th>Item</th><th>Why open</th></tr>
+    <tr><td>3 dependency advisories (Pillow ImageMath, scikit-learn TfidfVectorizer, pytest temp directory)</td><td>No fix released, or code path not used; reviewed</td></tr>
+    <tr><td>8 low-contrast styles remaining in dark mode</td><td>Brand palette (gold, green, orange at 2.4–3.0 : 1 against a 4.5 : 1 target) and false positives; a decision for the brand owner</td></tr>
+    <tr><td>Two acceptance rates for the same data (36.6 % vs 45.5 %)</td><td>The ROI dashboard divides by proposals sent; the pilot report by those that reached a client; needs a single definition</td></tr>
+    <tr><td>Raw Markdown (<span class="mono">**</span>, <span class="mono">~~</span>) in proposal emails</td><td>Needs a rendering decision</td></tr>
+    <tr><td>Negotiation discount of 20 % against a policy of 15 %</td><td>The policy or the code must change (§8)</td></tr>
+    <tr><td>No contact limit, opt-out, cancel window, anonymisation before the LLM, or audit log of the model version</td><td>Product work (§8)</td></tr>
+    <tr><td>No API authentication</td><td>The largest gap; blocks any use beyond demo</td></tr>
+    <tr><td>Docker image verified only in CI</td><td>The local Docker daemon was not running during the audit</td></tr>
+  </table>
+  <div class="foot"><b>O<i>PB</i></b><span>14 · Second audit</span><span class="pn"></span></div>
+</section>
+
+<section class="page" id="s15">
+  <div class="eyebrow">15 · Decision register</div>
+  <h1>Fifteen decisions, with <em>what they cost</em></h1>
+  <table class="small">
+    <tr><th>ID</th><th>Decision</th><th>Reason</th><th>Cost / risk</th></tr>
+    <tr><td>D-01</td><td>Rules first; the model only reorders</td><td>Rules are inspectable and work with no history</td><td>Thresholds uncalibrated (§7)</td></tr>
+    <tr><td>D-02</td><td>Three autonomy tiers by score, price and history</td><td>Automation by consequence (Parasuraman et al.)</td><td>Cut-offs arbitrary; tier C untried</td></tr>
+    <tr><td>D-03</td><td>Demo mode as the default; outbound actions logged to files</td><td>Safe to run and to show</td><td>Real connectors untested</td></tr>
+    <tr><td>D-04</td><td>SQLite, 12 tables, JSONL logs</td><td>No server to run; trivial backup</td><td>Single writer; no multi-tenant</td></tr>
+    <tr><td>D-05</td><td>Migrate the interface from Streamlit to React and FastAPI</td><td>Speed, testability, a real API</td><td>Duplicate code for months (D-14)</td></tr>
+    <tr><td>D-06</td><td>Keyword lexicons for text signals</td><td>Transparent, no external service</td><td>Misses negation, sarcasm, languages</td></tr>
+    <tr><td>D-07</td><td>Feedback modifier capped at ±50</td><td>Learning without running away</td><td>Constants never tuned</td></tr>
+    <tr><td>D-08</td><td>A failing production call raises; no placeholder results</td><td>An error must look like one</td><td>Callers must handle failure</td></tr>
+    <tr><td>D-09</td><td>Contract OCR in a separate process</td><td>Keeps heavy dependencies and documents out of the app</td><td>Slower; two environments</td></tr>
+    <tr><td>D-10</td><td>A person confirms every extracted contract field</td><td>OCR is wrong often enough to matter (§10)</td><td>Manual step per contract</td></tr>
+    <tr><td>D-11</td><td>Low-quality reads never suggest "granted"</td><td>The costly error is contacting a refuser</td><td>Some true grants need a click</td></tr>
+    <tr><td>D-12</td><td>Contract upload refused outside demo mode</td><td>No authentication to protect personal data</td><td>Feature unavailable in production</td></tr>
+    <tr><td>D-13</td><td>Tests compare documentation with code</td><td>Drift had reached 11 documents</td><td>Checks cover claims, not meaning</td></tr>
+    <tr><td>D-14</td><td>Remove the Streamlit interface; serve React from the API</td><td>One interface; unblocks Pillow; Docker correct</td><td>PR open; irreversible once merged</td></tr>
+    <tr><td>D-15</td><td>Drop six unused dependencies; pin the unlisted one</td><td>Smaller attack surface; reproducible install</td><td>None found</td></tr>
+  </table>
+  <p class="cap">Table 14. The decisions that shaped the system or this review. D-01 to D-07 are from the original build; D-08 onward from the audits.</p>
+  <div class="box gold">
+    <h4>Decisions this review recommends and nobody has taken</h4>
+    <p>Adopt grouped cross-validation and show its figure; define one acceptance rate; reconcile the governance document with the code (change one or the other); add authentication before anything beyond demo.</p>
+  </div>
+  <div class="foot"><b>O<i>PB</i></b><span>15 · Decision register</span><span class="pn"></span></div>
+</section>
+
+<section class="page" id="s16">
+  <div class="eyebrow">16 · Evaluation</div>
+  <h1>What the numbers support, with <em>intervals</em></h1>
+  <p class="lead">Every proportion below comes with an exact 95 % interval. The widths are the point: with samples this small, "100 %" is compatible with a rate near 70 %.</p>
+  <table>
+    <tr><th>Claim</th><th class="n">Observed</th><th class="n">95 % interval</th><th>Reading</th></tr>
+    <tr><td>Rules find the expected opportunities (14 expected)</td><td class="n">14 of 14</td><td class="n">76.8 – 100 %</td><td>Self-referential: cases written with the rules</td></tr>
+    <tr><td>Rules agree on 10 labelled clients exactly</td><td class="n">10 of 10</td><td class="n">69.2 – 100 %</td><td>Same</td></tr>
+    <tr><td>Contract fields correct on clean scans</td><td class="n">12 of 12</td><td class="n">73.5 – 100 %</td><td>Three synthetic documents</td></tr>
+    <tr><td>Consent correct on clean scans</td><td class="n">2 of 2</td><td class="n">15.8 – 100 %</td><td>Nearly uninformative</td></tr>
+    <tr><td>Fields correct on the poor scan</td><td class="n">1 of 6</td><td class="n">0.4 – 64.1 %</td><td>Quality governs the result</td></tr>
+    <tr><td>Poor scan wrongly suggested "granted" (after safeguard)</td><td class="n">0 of 1</td><td class="n">0 – 97.5 %</td><td>One case proves nothing</td></tr>
+  </table>
+  <p class="cap">Table 15. Proportions with Clopper–Pearson intervals. The accuracy page in the product (ten labelled cases, 14 true positives, no false positives or negatives) is the first two rows.</p>
+  <h2>16.1 The model</h2>
+  <table>
+    <tr><th>Measure</th><th class="n">Value</th></tr>
+    <tr><td>AUC as displayed (augment, then cross-validate)</td><td class="n">0.721</td></tr>
+    <tr><td>AUC with copies grouped</td><td class="n">0.650</td></tr>
+    <tr><td>AUC, fresh 80-client database</td><td class="n">0.587</td></tr>
+    <tr><td>Average precision / precision / recall / F1, fresh database</td><td class="n">0.237 / 0.243 / 0.253 / 0.248</td></tr>
+    <tr><td>AUC of "a rule fired" on synthetic rows</td><td class="n">0.692</td></tr>
+  </table>
+  <p>None of these is measured against real client outcomes: the 60 "real" rows are simulated. The honest reading is that the model adds little over the rules on current data.</p>
+  <h2>16.2 The pilot figures</h2>
+  <p>The seeded demonstration reports 15 acceptances, $3,620 and 18.6 hours credited. All are products of the simulation. They show that the pipeline carries a proposal from detection to revenue.
+    They are not evidence that clients accept proposals.</p>
+  <div class="box">
+    <h4>What would count as an evaluation</h4>
+    <p>A shadow pilot (§3.5) on real histories, a baseline of what account managers do today, relevance judged by the managers before the agent's output is shown, and acceptance measured on sent proposals with the intervals above.</p>
+  </div>
+  <div class="foot"><b>O<i>PB</i></b><span>16 · Evaluation</span><span class="pn"></span></div>
+</section>
+
+<section class="page" id="s17">
+  <div class="eyebrow">17 · Critical review</div>
+  <h1>Threats to validity, and <em>what would falsify</em> the claims</h1>
+  <h2>17.1 Threats</h2>
+  <table>
+    <tr><th>Threat</th><th>Effect</th><th>Mitigation</th></tr>
+    <tr><td>Builder and evaluator are the same (author with an AI assistant)</td><td>Blind spots shared; fixes validated by tests written by the fixer</td><td>CI, CodeQL, automated review; measured experiments; reproducible commands</td></tr>
+    <tr><td>All data synthetic or simulated</td><td>Nothing is known about real clients, replies or prices</td><td>Stated at every use; shadow pilot proposed</td></tr>
+    <tr><td>Small samples</td><td>Wide intervals</td><td>Intervals reported</td></tr>
+    <tr><td>Labels written with the rules</td><td>"14 of 14" is agreement, not accuracy</td><td>Called a regression check</td></tr>
+    <tr><td>Defects found are those looked for</td><td>The count of 19 and the second list are lower bounds</td><td>Several methods (reading, running, scanners)</td></tr>
+    <tr><td>One machine, one run for timings</td><td>Times are indicative</td><td>Before/after on the same machine</td></tr>
+    <tr><td>Snapshot of one date (22 Dec 2026)</td><td>Open items move</td><td>Date and pull-request numbers given</td></tr>
+  </table>
+  <h2>17.2 What this review did not examine</h2>
+  <div class="cols">
+    <ul class="small">
+      <li>Real email, payment or messaging providers</li>
+      <li>Load, concurrency, or multi-user behaviour</li>
+      <li>Prompt quality and language-model cost</li>
+      <li>Legal basis for contact in any jurisdiction</li>
+    </ul>
+    <ul class="small">
+      <li>Real contracts, signatures, handwriting, other languages</li>
+      <li>Security testing beyond static analysis and dependency audit</li>
+      <li>User testing with account managers</li>
+      <li>Any comparison with another product</li>
+    </ul>
+  </div>
+  <h2>17.3 Falsification criteria</h2>
+  <p>Each conclusion of §18 would be abandoned if the following were observed.</p>
+  <table>
+    <tr><th>Claim</th><th>Falsified if</th></tr>
+    <tr><td>The rules find opportunities that managers care about</td><td>On real histories, managers judge fewer than half of the opportunities relevant</td></tr>
+    <tr><td>The model adds value over the rules</td><td>Grouped cross-validation on real outcomes gives an AUC within 0.02 of the rule score alone</td></tr>
+    <tr><td>The tier thresholds are reasonable</td><td>Tier C proposals are accepted no more often than tier B ones, or produce complaints</td></tr>
+    <tr><td>The consent gate protects clients</td><td>A message reaches a client whose confirmed contract refuses it, by any path</td></tr>
+    <tr><td>The contract reader is safe to assist with</td><td>On a larger set of real scans, it suggests "granted" for a contract that refuses</td></tr>
+    <tr><td>The documentation is honest</td><td>The documentation test passes while a statement in a document is false</td></tr>
+  </table>
+  <div class="foot"><b>O<i>PB</i></b><span>17 · Critical review</span><span class="pn"></span></div>
+</section>
+
+<section class="page" id="s18">
+  <div class="eyebrow">18 · Conclusion</div>
+  <h1>How much autonomy? <em>Less than the code allows, more than nothing.</em></h1>
+  <h2>18.1 Answers to the research questions</h2>
+  <table>
+    <tr><th>RQ</th><th>Answer</th><th>Confidence</th></tr>
+    <tr><td>RQ1 Can the limits on autonomy be enforced by code instead of stated as policy?</td><td>In part. Tier thresholds and the consent gate are enforced and tested; eight of nine governance statements are unmet or partial, and the gate stops at an API with no authentication (§8).</td><td><span class="badge b-acc">High</span></td></tr>
+    <tr><td>RQ2 Does the acceptance model add value over the rules?</td><td>Not demonstrably. Reported AUC fell from 0.72 to 0.65 once leakage was removed and to 0.59 on a fresh installation; the model largely restates the rules that labelled its data (§9, §16).</td><td><span class="badge b-pro">Medium</span></td></tr>
+    <tr><td>RQ3 Can unstructured inputs be used without an unchecked error reaching an action?</td><td>Only with a person in the loop. Clean scans were read correctly; a poor one produced a false "granted", which a safeguard now blocks. Evidence: three synthetic documents (§10).</td><td><span class="badge b-na">Low</span></td></tr>
+    <tr><td>RQ4 What does an audit find in a system whose tests pass, and how?</td><td>Nineteen defects in the first audit and a second set in the second, mostly by reading code and running the system; the worst were failures that looked like success (§13, §14). Regression tests, coverage gates, a documentation test, scanners and CI now hold them (§12).</td><td><span class="badge b-acc">High</span></td></tr>
+    <tr><td>RQ5 What is the value today, and what would show it?</td><td>A working, audited demonstration; no measured value. A shadow pilot on real data, with relevance, editing time and acceptance measured with intervals, would show it (§3, §16).</td><td><span class="badge b-na">Low</span></td></tr>
+  </table>
+  <p class="cap">Table 16. Answers to the questions of §1.3, with the confidence the evidence supports.</p>
+  <h2>18.2 The answer to the title</h2>
+  <p>Today an agent of this kind can be given authority to <b>detect and draft</b>, and nothing that reaches a client without a person. The distance to anything more is not the model: it is
+    authentication, consent and contact limits, a calibration of the thresholds on real outcomes, and evidence about acceptance that is not simulated.</p>
+  <h2>18.3 Next steps, in order</h2>
+  <ol>
+    <li><b>Authentication and roles</b>, then an audit log with the model version and the feedback applied.</li>
+    <li><b>Reconcile governance and code</b>: contact limit, opt-out, discount ceiling, anonymisation before the language model.</li>
+    <li><b>Grouped cross-validation</b> in the training code and in the figure shown.</li>
+    <li><b>One definition of acceptance</b> across screens.</li>
+    <li><b>Shadow pilot</b> on one agency's data; measure relevance, editing time and, later, acceptance with intervals.</li>
+    <li><b>Merge or close PR #17</b>, and review the ten Dependabot pull requests.</li>
+  </ol>
+  <div class="box gold">
+    <h4>The lesson that generalises</h4>
+    <p>The most damaging problems here were not hard to fix; they were hard to see because they looked like working: a fallback that returned a plausible value, a coverage number that meant "did not run",
+      an AUC that counted the same row twice, a document describing a system that was not there. A review of an agent system is mostly a search for the places where failure is quiet.</p>
+  </div>
+  <div class="foot"><b>O<i>PB</i></b><span>18 · Conclusion</span><span class="pn"></span></div>
+</section>
+
+<section class="page" id="refs">
+  <div class="eyebrow">References</div>
+  <h1>References and <em>project records</em></h1>
+  <ol class="small refs">
+    <li>Breiman, L. (2001). Random forests. <i>Machine Learning</i>, 45(1), 5–32.</li>
+    <li>Clopper, C. J., &amp; Pearson, E. S. (1934). The use of confidence or fiducial limits illustrated in the case of the binomial. <i>Biometrika</i>, 26(4), 404–413.</li>
+    <li>Hevner, A. R., March, S. T., Park, J., &amp; Ram, S. (2004). Design science in information systems research. <i>MIS Quarterly</i>, 28(1), 75–105.</li>
+    <li>Humble, J., &amp; Farley, D. (2010). <i>Continuous Delivery</i>. Addison-Wesley.</li>
+    <li>Kaufman, S., Rosset, S., Perlich, C., &amp; Stitelman, O. (2012). Leakage in data mining: Formulation, detection, and avoidance. <i>ACM Transactions on Knowledge Discovery from Data</i>, 6(4), 15.</li>
+    <li>Lundberg, S. M., &amp; Lee, S.-I. (2017). A unified approach to interpreting model predictions. <i>Advances in Neural Information Processing Systems</i>, 30.</li>
+    <li>Nygard, M. (2011). Documenting architecture decisions. Cognitect blog.</li>
+    <li>Parasuraman, R., Sheridan, T. B., &amp; Wickens, C. D. (2000). A model for types and levels of human interaction with automation. <i>IEEE Transactions on Systems, Man, and Cybernetics, Part A</i>, 30(3), 286–297.</li>
+    <li>Pedregosa, F., et al. (2011). Scikit-learn: Machine learning in Python. <i>Journal of Machine Learning Research</i>, 12, 2825–2830.</li>
+    <li>Saito, T., &amp; Rehmsmeier, M. (2015). The precision-recall plot is more informative than the ROC plot when evaluating binary classifiers on imbalanced datasets. <i>PLoS ONE</i>, 10(3), e0118432.</li>
+    <li>Sculley, D., et al. (2015). Hidden technical debt in machine learning systems. <i>Advances in Neural Information Processing Systems</i>, 28.</li>
+    <li>Smith, R. (2007). An overview of the Tesseract OCR engine. <i>Proceedings of the 9th International Conference on Document Analysis and Recognition (ICDAR)</i>.</li>
+    <li>World Wide Web Consortium (2018). <i>Web Content Accessibility Guidelines (WCAG) 2.1</i>, success criterion 1.4.3, Contrast (Minimum).</li>
+  </ol>
+  <h2>Project records</h2>
+  <p class="small">Documentation: <span class="mono">docs/</span> (APPLIED_AI, ARCHITECTURE, BUSINESS_VALUE, ENGINEERING, FEATURES, KNOWLEDGE_LEARNED, MODULE_REFERENCE, SETUP, TESTING). Planning and governance: <span class="mono">planning/</span>.
+    Tests: <span class="mono">tests/</span> and <span class="mono">frontend/src/**/*.test.*</span>. Pull requests in the repository <span class="mono">OctavioPB/Hidden_Opportunities_Agent</span>: #1, #2, #3, #14, #15 (merged); #17 (open); #4–#13 (Dependabot, open).
+    Measurement scripts for §9 and §16 were run outside the repository on 22 December 2026 and are described in the text.</p>
+  <div class="foot"><b>O<i>PB</i></b><span>References</span><span class="pn"></span></div>
+</section>
+<script>(function(){var pages=[].slice.call(document.querySelectorAll("section.page"));pages.forEach(function(p,i){var n=p.querySelector(".pn");if(n)n.textContent=String(i+1)});document.querySelectorAll(".tp").forEach(function(t){var target=document.getElementById(t.getAttribute("data-ref"));t.textContent=target?String(pages.indexOf(target)+1):""})})();</script>
+</body></html>
