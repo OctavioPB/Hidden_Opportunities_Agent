@@ -368,3 +368,31 @@ def test_ml_endpoints_without_model(api, monkeypatch):
     assert client.get("/api/ml/summary").json()["model_trained"] is False
     assert isinstance(client.get("/api/ml/history").json(), list)
     assert client.get("/api/ml/predictions").status_code == 200
+
+
+# ── Built frontend ────────────────────────────────────────────────────────────
+
+def test_backend_serves_the_built_frontend_without_hiding_the_api(tmp_path):
+    from fastapi import FastAPI
+
+    from backend.main import mount_frontend
+
+    dist = tmp_path / "dist"
+    (dist / "assets").mkdir(parents=True)
+    (dist / "index.html").write_text('<div id="root"></div>', encoding="utf-8")
+    (dist / "assets" / "app.js").write_text("console.log(1)", encoding="utf-8")
+
+    app = FastAPI()
+
+    @app.get("/api/ping")
+    def ping() -> dict:
+        return {"ok": True}
+
+    assert mount_frontend(app, dist=tmp_path / "missing") is False       # nothing built: no mount
+    assert mount_frontend(app, dist=dist) is True
+
+    client = TestClient(app)
+    assert client.get("/api/ping").json() == {"ok": True}                # the API still wins
+    assert 'id="root"' in client.get("/").text
+    assert client.get("/assets/app.js").status_code == 200
+    assert client.get("/assets/nope.js").status_code == 404

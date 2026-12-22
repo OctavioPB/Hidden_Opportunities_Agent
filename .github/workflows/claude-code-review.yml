@@ -47,7 +47,6 @@ jobs:
             Review this pull request. The PR branch is already checked out in the
             working directory. It is a FastAPI + SQLite backend (backend/, src/,
             scripts/) with a React + TypeScript frontend (frontend/).
-            src/ui/ is the legacy Streamlit UI; ignore it unless the PR changes it.
 
             Report only problems worth a reviewer's time, most severe first:
             - correctness bugs, with the concrete input that breaks

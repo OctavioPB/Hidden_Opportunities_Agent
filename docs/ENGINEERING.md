@@ -16,8 +16,6 @@ How to run, test and change the system.
 | Quality | pytest + coverage, Vitest + Testing Library, ruff, CodeQL |
 | Runtime | Python 3.11, Node 20 |
 
-`requirements.txt` also installs `streamlit` and `plotly`, which serve only the legacy UI and are why
-`pillow` is capped below 11 (see [KNOWLEDGE_LEARNED.md](KNOWLEDGE_LEARNED.md#4-repository-hygiene)).
 
 ## 2. Repository layout
 
@@ -80,7 +78,7 @@ cd frontend && npm run coverage && npm run build
 | `test_docs` | The documentation against the code |
 | Frontend (Vitest) | API client, navigation to every page, interactive behaviour |
 
-Measured when this was written: 535 backend tests at 94% of lines; 29 frontend tests at 92% of lines,
+Measured when this was written: 536 backend tests at 94% of lines; 29 frontend tests at 92% of lines,
 72% of branches and functions. The backend gate is in `pyproject.toml`, the frontend gates in `vite.config.ts`.
 
 ## 5. Continuous integration

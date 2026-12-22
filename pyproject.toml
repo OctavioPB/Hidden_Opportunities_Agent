@@ -1,7 +1,7 @@
 [tool.ruff]
 line-length = 100
 target-version = "py311"
-extend-exclude = ["frontend", ".venv", "data", "logs", "planning", "src/ui"]
+extend-exclude = ["frontend", ".venv", "data", "logs", "planning"]
 
 [tool.ruff.lint]
 select = [
@@ -23,7 +23,6 @@ testpaths = ["tests"]
 [tool.coverage.run]
 source = ["src", "backend", "scripts"]
 omit = [
-    "src/ui/*",
     "src/contracts/bridge.py",   # runs inside the separate tomd environment
 ]
 

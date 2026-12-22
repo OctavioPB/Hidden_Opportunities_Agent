@@ -1,15 +1,14 @@
-version: "3.9"
-
 services:
   agent:
     build: .
     container_name: hidden_opportunities_agent
     env_file:
-      - .env
+      - path: .env
+        required: false
     ports:
-      - "8501:8501"      # Streamlit UI
+      - "8000:8000"      # the app and the API
     volumes:
-      # Persist database and generated data outside the container
+      # Keep the database and generated data outside the container
       - ./data:/app/data
       - ./logs:/app/logs
     environment:

@@ -42,7 +42,6 @@ database**; their production endpoints are documented in each module but not imp
 | `src/data_sources/`, `src/integrations/` | Inbound adapters; HubSpot and WhatsApp |
 | `src/db/schema.py`, `src/jsonl.py` | Schema, migrations, indexes; append-only logs |
 | `scripts/` | Seed, train, detect, process text, daily job |
-| `src/ui/` | Legacy Streamlit UI. Superseded by `frontend/`, still present |
 
 ## 3. The loop, step by step
 
@@ -168,5 +167,5 @@ flowchart LR
 | Mode | How |
 |---|---|
 | Local (supported) | `uvicorn backend.main:app --port 8000` and `npm run dev` in `frontend/`, or `run.bat` |
-| Docker | `Dockerfile` and `docker-compose.yml` **still start the legacy Streamlit UI** and do not run this architecture |
+| Docker | `docker compose up --build`: one container seeds the demo data and serves the API and the built app on port 8000. Contract OCR is not available inside it |
 | Scheduled | `python scripts/daily_job.py` (no scheduler is shipped) |
