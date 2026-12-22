@@ -10,7 +10,7 @@ pandas==2.2.2
 
 # Legacy Streamlit UI (src/ui, superseded by frontend/)
 streamlit==1.33.0
-plotly==5.22.0
+plotly==7.2.0
 
 # FastAPI backend
 fastapi==0.115.5
