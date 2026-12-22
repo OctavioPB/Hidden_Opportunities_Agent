@@ -73,6 +73,11 @@ so a production payment would have failed to import.
 payment URL, which would have been emailed to a client as if it worked.
 *Rule:* in production, a failed external call raises. Fallbacks belong to demo mode.
 
+**4.4 A legacy component can hold the whole dependency tree back.** The Streamlit UI nobody used capped
+`pillow` below 11, which kept 54 advisories in the environment. Removing it cleared them and made `docker
+compose` start the application that is actually maintained.
+*Rule:* when something is superseded, delete it; "kept for reference" is what git history is for.
+
 ## 5. Testing the interface
 
 **5.1 Smoke tests are not eyes.** 24 interface tests and 91% line coverage passed while the Churn tab
@@ -139,11 +144,9 @@ decision.
 - The seasonal calendar lists Year-End Planning with ×1.00: no December multiplier exists for its types.
 - Running detection again from the Alert Feed repeats alerts already sent.
 - ML cross-validation includes augmented copies (see [APPLIED_AI.md §3](APPLIED_AI.md#3-acceptance-model)).
-- Docker files still start the legacy Streamlit UI.
-- Dependency advisories that remain: `pillow` (54) and `streamlit` (3) are held by the legacy UI, which pins
-  `pillow<11`; the API process does not parse untrusted images (contract OCR runs in the converter's own
-  environment). Dropping the legacy UI clears them. `scikit-learn` 1.4.2 and `pytest` 8.2.0 have one
-  advisory each; upgrading scikit-learn invalidates the saved model.
+- Dependency advisories that remain (3, none reachable): `pillow` 13.0.0 (an `ImageMath` overflow with no fix
+  released; `ImageMath` is not used), `scikit-learn` 1.4.2 (a `TfidfVectorizer` leak; not used, and upgrading
+  invalidates the saved model) and `pytest` 8.2.0 (a local `/tmp` denial of service on UNIX; development only).
 - Development tooling (vite 5, vitest 2, jsdom) has 19 advisories, none in production dependencies
   (`npm audit --omit=dev` reports 0). Fixing them needs major upgrades, which Dependabot has proposed.
 - The negotiation prompt asks the LLM for Spanish while the templates and the product are in English.

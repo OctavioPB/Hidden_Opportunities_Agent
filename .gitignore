@@ -46,9 +46,6 @@ planning/
 .DS_Store
 Thumbs.db
 
-# Streamlit
-.streamlit/secrets.toml
-
 # Model artifacts (generated during Sprint 5)
 *.pkl
 *.joblib

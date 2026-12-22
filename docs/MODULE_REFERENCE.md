@@ -9,7 +9,8 @@
 config.py                    Central configuration, read from the environment
 
 backend/
-  main.py                    FastAPI app: 15 routers, startup migrations, error mapping
+  main.py                    FastAPI app: 15 routers, startup migrations, error mapping,
+                             serves frontend/dist when it has been built
   routers/                   One thin router per domain
     opportunities.py  proposals.py  pilot.py  negotiations.py  follow_ups.py
     analytics.py  churn.py  crm.py  seasonal.py  text_signals.py  ml_model.py
@@ -30,7 +31,6 @@ src/
   nlp/                       signal_extractor.py  pipeline.py
   ml/                        dataset.py  model.py  explainer.py  inference.py
   jsonl.py  webhooks.py      Append-only logs; Slack webhook helper
-  ui/                        Legacy Streamlit UI (superseded by frontend/)
 
 frontend/src/
   App.tsx                    State-based page switch
